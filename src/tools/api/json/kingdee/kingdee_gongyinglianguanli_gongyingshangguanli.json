@@ -1,0 +1,616 @@
+{
+    "version": "1.1.5",
+    "globals": {
+        "timeout": 30000,
+        "headers": {
+            "User-Agent": "DefinesysMCP/1.0"
+        }
+    },
+    "tools": [
+        {
+            "name": "svm_business_bulletin_view",
+            "title": "企业公告-查看",
+            "description": "企业公告-查看",
+            "method": "POST",
+            "baseUrl": "${KINGDEE_DOMAIN:}",
+            "path": "/K3Cloud/Kingdee.BOS.WebApi.ServicesStub.DynamicFormService.View",
+            "requestBody": {
+                "description": "svm_business_bulletin_view",
+                "required": true,
+                "contentType": "application/json",
+                "schema": {
+                    "type": "object",
+                    "properties": {
+                        "formid": {
+                            "type": "string",
+                            "description": "It must be a fixed value",
+                            "const": "SVM_BusinessBulletin",
+                            "default": "SVM_BusinessBulletin"
+                        },
+                        "data": {
+                            "type": "object",
+                            "required": [
+                                "CreateOrgId",
+                                "Number",
+                                "Id",
+                                "IsSortBySeq"
+                            ],
+                            "properties": {
+                                "CreateOrgId": {
+                                    "type": "integer",
+                                    "description": "创建者组织内码"
+                                },
+                                "Number": {
+                                    "type": "string",
+                                    "description": "单据编码，字符串类型"
+                                },
+                                "Id": {
+                                    "type": "string",
+                                    "description": "表单内码"
+                                },
+                                "IsSortBySeq": {
+                                    "type": "boolean",
+                                    "description": "单据体是否按序号排序"
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "formid",
+                        "data"
+                    ]
+                }
+            },
+            "enabled": true
+        },
+        {
+            "name": "svm_business_bulletin_execute_bill_query",
+            "title": "企业公告-单据查询",
+            "description": "企业公告-单据查询",
+            "method": "POST",
+            "baseUrl": "${KINGDEE_DOMAIN:}",
+            "path": "/K3Cloud/Kingdee.BOS.WebApi.ServicesStub.DynamicFormService.ExecuteBillQuery",
+            "requestBody": {
+                "description": "svm_business_bulletin_execute_bill_query",
+                "required": true,
+                "contentType": "application/json",
+                "schema": {
+                    "type": "object",
+                    "properties": {
+                        "data": {
+                            "type": "object",
+                            "required": [
+                                "FormId",
+                                "FieldKeys"
+                            ],
+                            "properties": {
+                                "FormId": {
+                                    "type": "string",
+                                    "description": "It must be a fixed value",
+                                    "const": "SVM_BusinessBulletin",
+                                    "default": "SVM_BusinessBulletin"
+                                },
+                                "FieldKeys": {
+                                    "type": "string",
+                                    "description": "需查询的字段key集合"
+                                },
+                                "FilterString": {
+                                    "type": "string",
+                                    "description": "过滤条件"
+                                },
+                                "OrderString": {
+                                    "type": "string",
+                                    "description": "排序字段"
+                                },
+                                "TopRowCount": {
+                                    "type": "boolean",
+                                    "description": "返回总行数"
+                                },
+                                "StartRow": {
+                                    "type": "integer",
+                                    "description": "开始行索引"
+                                },
+                                "Limit": {
+                                    "type": "integer",
+                                    "description": "最大行数"
+                                },
+                                "SubSystemId": {
+                                    "type": "string",
+                                    "description": "表单所在的子系统内码"
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "data"
+                    ]
+                }
+            },
+            "enabled": true
+        },
+        {
+            "name": "svm_compare_price_view",
+            "title": "比价单-查看",
+            "description": "比价单-查看",
+            "method": "POST",
+            "baseUrl": "${KINGDEE_DOMAIN:}",
+            "path": "/K3Cloud/Kingdee.BOS.WebApi.ServicesStub.DynamicFormService.View",
+            "requestBody": {
+                "description": "svm_compare_price_view",
+                "required": true,
+                "contentType": "application/json",
+                "schema": {
+                    "type": "object",
+                    "properties": {
+                        "formid": {
+                            "type": "string",
+                            "description": "It must be a fixed value",
+                            "const": "SVM_ComparePrice",
+                            "default": "SVM_ComparePrice"
+                        },
+                        "data": {
+                            "type": "object",
+                            "required": [
+                                "CreateOrgId",
+                                "Number",
+                                "Id",
+                                "IsSortBySeq"
+                            ],
+                            "properties": {
+                                "CreateOrgId": {
+                                    "type": "integer",
+                                    "description": "创建者组织内码"
+                                },
+                                "Number": {
+                                    "type": "string",
+                                    "description": "单据编码，字符串类型"
+                                },
+                                "Id": {
+                                    "type": "string",
+                                    "description": "表单内码"
+                                },
+                                "IsSortBySeq": {
+                                    "type": "boolean",
+                                    "description": "单据体是否按序号排序"
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "formid",
+                        "data"
+                    ]
+                }
+            },
+            "enabled": true
+        },
+        {
+            "name": "svm_compare_price_execute_bill_query",
+            "title": "比价单-单据查询",
+            "description": "比价单-单据查询",
+            "method": "POST",
+            "baseUrl": "${KINGDEE_DOMAIN:}",
+            "path": "/K3Cloud/Kingdee.BOS.WebApi.ServicesStub.DynamicFormService.ExecuteBillQuery",
+            "requestBody": {
+                "description": "svm_compare_price_execute_bill_query",
+                "required": true,
+                "contentType": "application/json",
+                "schema": {
+                    "type": "object",
+                    "properties": {
+                        "data": {
+                            "type": "object",
+                            "required": [
+                                "FormId",
+                                "FieldKeys"
+                            ],
+                            "properties": {
+                                "FormId": {
+                                    "type": "string",
+                                    "description": "It must be a fixed value",
+                                    "const": "SVM_ComparePrice",
+                                    "default": "SVM_ComparePrice"
+                                },
+                                "FieldKeys": {
+                                    "type": "string",
+                                    "description": "需查询的字段key集合"
+                                },
+                                "FilterString": {
+                                    "type": "string",
+                                    "description": "过滤条件"
+                                },
+                                "OrderString": {
+                                    "type": "string",
+                                    "description": "排序字段"
+                                },
+                                "TopRowCount": {
+                                    "type": "boolean",
+                                    "description": "返回总行数"
+                                },
+                                "StartRow": {
+                                    "type": "integer",
+                                    "description": "开始行索引"
+                                },
+                                "Limit": {
+                                    "type": "integer",
+                                    "description": "最大行数"
+                                },
+                                "SubSystemId": {
+                                    "type": "string",
+                                    "description": "表单所在的子系统内码"
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "data"
+                    ]
+                }
+            },
+            "enabled": true
+        },
+        {
+            "name": "svm_quote_bill_view",
+            "title": "报价单-查看",
+            "description": "报价单-查看",
+            "method": "POST",
+            "baseUrl": "${KINGDEE_DOMAIN:}",
+            "path": "/K3Cloud/Kingdee.BOS.WebApi.ServicesStub.DynamicFormService.View",
+            "requestBody": {
+                "description": "svm_quote_bill_view",
+                "required": true,
+                "contentType": "application/json",
+                "schema": {
+                    "type": "object",
+                    "properties": {
+                        "formid": {
+                            "type": "string",
+                            "description": "It must be a fixed value",
+                            "const": "SVM_QuoteBill",
+                            "default": "SVM_QuoteBill"
+                        },
+                        "data": {
+                            "type": "object",
+                            "required": [
+                                "CreateOrgId",
+                                "Number",
+                                "Id",
+                                "IsSortBySeq"
+                            ],
+                            "properties": {
+                                "CreateOrgId": {
+                                    "type": "integer",
+                                    "description": "创建者组织内码"
+                                },
+                                "Number": {
+                                    "type": "string",
+                                    "description": "单据编码，字符串类型"
+                                },
+                                "Id": {
+                                    "type": "string",
+                                    "description": "表单内码"
+                                },
+                                "IsSortBySeq": {
+                                    "type": "boolean",
+                                    "description": "单据体是否按序号排序"
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "formid",
+                        "data"
+                    ]
+                }
+            },
+            "enabled": true
+        },
+        {
+            "name": "svm_quote_bill_execute_bill_query",
+            "title": "报价单-单据查询",
+            "description": "报价单-单据查询",
+            "method": "POST",
+            "baseUrl": "${KINGDEE_DOMAIN:}",
+            "path": "/K3Cloud/Kingdee.BOS.WebApi.ServicesStub.DynamicFormService.ExecuteBillQuery",
+            "requestBody": {
+                "description": "svm_quote_bill_execute_bill_query",
+                "required": true,
+                "contentType": "application/json",
+                "schema": {
+                    "type": "object",
+                    "properties": {
+                        "data": {
+                            "type": "object",
+                            "required": [
+                                "FormId",
+                                "FieldKeys"
+                            ],
+                            "properties": {
+                                "FormId": {
+                                    "type": "string",
+                                    "description": "It must be a fixed value",
+                                    "const": "SVM_QuoteBill",
+                                    "default": "SVM_QuoteBill"
+                                },
+                                "FieldKeys": {
+                                    "type": "string",
+                                    "description": "需查询的字段key集合"
+                                },
+                                "FilterString": {
+                                    "type": "string",
+                                    "description": "过滤条件"
+                                },
+                                "OrderString": {
+                                    "type": "string",
+                                    "description": "排序字段"
+                                },
+                                "TopRowCount": {
+                                    "type": "boolean",
+                                    "description": "返回总行数"
+                                },
+                                "StartRow": {
+                                    "type": "integer",
+                                    "description": "开始行索引"
+                                },
+                                "Limit": {
+                                    "type": "integer",
+                                    "description": "最大行数"
+                                },
+                                "SubSystemId": {
+                                    "type": "string",
+                                    "description": "表单所在的子系统内码"
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "data"
+                    ]
+                }
+            },
+            "enabled": true
+        },
+        {
+            "name": "svm_role_view",
+            "title": "供应商角色-查看",
+            "description": "供应商角色-查看",
+            "method": "POST",
+            "baseUrl": "${KINGDEE_DOMAIN:}",
+            "path": "/K3Cloud/Kingdee.BOS.WebApi.ServicesStub.DynamicFormService.View",
+            "requestBody": {
+                "description": "svm_role_view",
+                "required": true,
+                "contentType": "application/json",
+                "schema": {
+                    "type": "object",
+                    "properties": {
+                        "formid": {
+                            "type": "string",
+                            "description": "It must be a fixed value",
+                            "const": "SVM_Role",
+                            "default": "SVM_Role"
+                        },
+                        "data": {
+                            "type": "object",
+                            "required": [
+                                "CreateOrgId",
+                                "Number",
+                                "Id",
+                                "IsSortBySeq"
+                            ],
+                            "properties": {
+                                "CreateOrgId": {
+                                    "type": "integer",
+                                    "description": "创建者组织内码"
+                                },
+                                "Number": {
+                                    "type": "string",
+                                    "description": "单据编码，字符串类型"
+                                },
+                                "Id": {
+                                    "type": "string",
+                                    "description": "表单内码"
+                                },
+                                "IsSortBySeq": {
+                                    "type": "boolean",
+                                    "description": "单据体是否按序号排序"
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "formid",
+                        "data"
+                    ]
+                }
+            },
+            "enabled": true
+        },
+        {
+            "name": "svm_role_execute_bill_query",
+            "title": "供应商角色-单据查询",
+            "description": "供应商角色-单据查询",
+            "method": "POST",
+            "baseUrl": "${KINGDEE_DOMAIN:}",
+            "path": "/K3Cloud/Kingdee.BOS.WebApi.ServicesStub.DynamicFormService.ExecuteBillQuery",
+            "requestBody": {
+                "description": "svm_role_execute_bill_query",
+                "required": true,
+                "contentType": "application/json",
+                "schema": {
+                    "type": "object",
+                    "properties": {
+                        "data": {
+                            "type": "object",
+                            "required": [
+                                "FormId",
+                                "FieldKeys"
+                            ],
+                            "properties": {
+                                "FormId": {
+                                    "type": "string",
+                                    "description": "It must be a fixed value",
+                                    "const": "SVM_Role",
+                                    "default": "SVM_Role"
+                                },
+                                "FieldKeys": {
+                                    "type": "string",
+                                    "description": "需查询的字段key集合"
+                                },
+                                "FilterString": {
+                                    "type": "string",
+                                    "description": "过滤条件"
+                                },
+                                "OrderString": {
+                                    "type": "string",
+                                    "description": "排序字段"
+                                },
+                                "TopRowCount": {
+                                    "type": "boolean",
+                                    "description": "返回总行数"
+                                },
+                                "StartRow": {
+                                    "type": "integer",
+                                    "description": "开始行索引"
+                                },
+                                "Limit": {
+                                    "type": "integer",
+                                    "description": "最大行数"
+                                },
+                                "SubSystemId": {
+                                    "type": "string",
+                                    "description": "表单所在的子系统内码"
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "data"
+                    ]
+                }
+            },
+            "enabled": true
+        },
+        {
+            "name": "svm_supplieruser_view",
+            "title": "供应商用户-查看",
+            "description": "供应商用户-查看",
+            "method": "POST",
+            "baseUrl": "${KINGDEE_DOMAIN:}",
+            "path": "/K3Cloud/Kingdee.BOS.WebApi.ServicesStub.DynamicFormService.View",
+            "requestBody": {
+                "description": "svm_supplieruser_view",
+                "required": true,
+                "contentType": "application/json",
+                "schema": {
+                    "type": "object",
+                    "properties": {
+                        "formid": {
+                            "type": "string",
+                            "description": "It must be a fixed value",
+                            "const": "SVM_SUPPLIERUSER",
+                            "default": "SVM_SUPPLIERUSER"
+                        },
+                        "data": {
+                            "type": "object",
+                            "required": [
+                                "CreateOrgId",
+                                "Number",
+                                "Id",
+                                "IsSortBySeq"
+                            ],
+                            "properties": {
+                                "CreateOrgId": {
+                                    "type": "integer",
+                                    "description": "创建者组织内码"
+                                },
+                                "Number": {
+                                    "type": "string",
+                                    "description": "单据编码，字符串类型"
+                                },
+                                "Id": {
+                                    "type": "string",
+                                    "description": "表单内码"
+                                },
+                                "IsSortBySeq": {
+                                    "type": "boolean",
+                                    "description": "单据体是否按序号排序"
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "formid",
+                        "data"
+                    ]
+                }
+            },
+            "enabled": true
+        },
+        {
+            "name": "svm_supplieruser_execute_bill_query",
+            "title": "供应商用户-单据查询",
+            "description": "供应商用户-单据查询",
+            "method": "POST",
+            "baseUrl": "${KINGDEE_DOMAIN:}",
+            "path": "/K3Cloud/Kingdee.BOS.WebApi.ServicesStub.DynamicFormService.ExecuteBillQuery",
+            "requestBody": {
+                "description": "svm_supplieruser_execute_bill_query",
+                "required": true,
+                "contentType": "application/json",
+                "schema": {
+                    "type": "object",
+                    "properties": {
+                        "data": {
+                            "type": "object",
+                            "required": [
+                                "FormId",
+                                "FieldKeys"
+                            ],
+                            "properties": {
+                                "FormId": {
+                                    "type": "string",
+                                    "description": "It must be a fixed value",
+                                    "const": "SVM_SUPPLIERUSER",
+                                    "default": "SVM_SUPPLIERUSER"
+                                },
+                                "FieldKeys": {
+                                    "type": "string",
+                                    "description": "需查询的字段key集合"
+                                },
+                                "FilterString": {
+                                    "type": "string",
+                                    "description": "过滤条件"
+                                },
+                                "OrderString": {
+                                    "type": "string",
+                                    "description": "排序字段"
+                                },
+                                "TopRowCount": {
+                                    "type": "boolean",
+                                    "description": "返回总行数"
+                                },
+                                "StartRow": {
+                                    "type": "integer",
+                                    "description": "开始行索引"
+                                },
+                                "Limit": {
+                                    "type": "integer",
+                                    "description": "最大行数"
+                                },
+                                "SubSystemId": {
+                                    "type": "string",
+                                    "description": "表单所在的子系统内码"
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "data"
+                    ]
+                }
+            },
+            "enabled": true
+        }
+    ]
+}

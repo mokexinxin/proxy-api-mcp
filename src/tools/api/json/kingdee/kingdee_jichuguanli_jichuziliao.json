@@ -1,0 +1,867 @@
+{
+    "version": "1.1.5",
+    "globals": {
+        "timeout": 30000,
+        "headers": {
+            "User-Agent": "DefinesysMCP/1.0"
+        }
+    },
+    "tools": [
+        {
+            "name": "bas_cmpitem_data_execute_bill_query",
+            "title": "薪资项-单据查询",
+            "description": "薪资项-单据查询",
+            "method": "POST",
+            "baseUrl": "${KINGDEE_DOMAIN:}",
+            "path": "/K3Cloud/Kingdee.BOS.WebApi.ServicesStub.DynamicFormService.ExecuteBillQuery",
+            "requestBody": {
+                "description": "bas_cmpitem_data_execute_bill_query",
+                "required": true,
+                "contentType": "application/json",
+                "schema": {
+                    "type": "object",
+                    "properties": {
+                        "data": {
+                            "type": "object",
+                            "required": [
+                                "FormId",
+                                "FieldKeys"
+                            ],
+                            "properties": {
+                                "FormId": {
+                                    "type": "string",
+                                    "description": "It must be a fixed value",
+                                    "const": "BAS_CMPItemData",
+                                    "default": "BAS_CMPItemData"
+                                },
+                                "FieldKeys": {
+                                    "type": "string",
+                                    "description": "需查询的字段key集合"
+                                },
+                                "FilterString": {
+                                    "type": "string",
+                                    "description": "过滤条件"
+                                },
+                                "OrderString": {
+                                    "type": "string",
+                                    "description": "排序字段"
+                                },
+                                "TopRowCount": {
+                                    "type": "boolean",
+                                    "description": "返回总行数"
+                                },
+                                "StartRow": {
+                                    "type": "integer",
+                                    "description": "开始行索引"
+                                },
+                                "Limit": {
+                                    "type": "integer",
+                                    "description": "最大行数"
+                                },
+                                "SubSystemId": {
+                                    "type": "string",
+                                    "description": "表单所在的子系统内码"
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "data"
+                    ]
+                }
+            },
+            "enabled": true
+        },
+        {
+            "name": "bd_bank_view",
+            "title": "银行-查看",
+            "description": "银行-查看",
+            "method": "POST",
+            "baseUrl": "${KINGDEE_DOMAIN:}",
+            "path": "/K3Cloud/Kingdee.BOS.WebApi.ServicesStub.DynamicFormService.View",
+            "requestBody": {
+                "description": "bd_bank_view",
+                "required": true,
+                "contentType": "application/json",
+                "schema": {
+                    "type": "object",
+                    "properties": {
+                        "formid": {
+                            "type": "string",
+                            "description": "It must be a fixed value",
+                            "const": "BD_BANK",
+                            "default": "BD_BANK"
+                        },
+                        "data": {
+                            "type": "object",
+                            "required": [
+                                "CreateOrgId",
+                                "Number",
+                                "Id",
+                                "IsSortBySeq"
+                            ],
+                            "properties": {
+                                "CreateOrgId": {
+                                    "type": "integer",
+                                    "description": "创建者组织内码"
+                                },
+                                "Number": {
+                                    "type": "string",
+                                    "description": "单据编码，字符串类型"
+                                },
+                                "Id": {
+                                    "type": "string",
+                                    "description": "表单内码"
+                                },
+                                "IsSortBySeq": {
+                                    "type": "boolean",
+                                    "description": "单据体是否按序号排序"
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "formid",
+                        "data"
+                    ]
+                }
+            },
+            "enabled": true
+        },
+        {
+            "name": "bd_bank_execute_bill_query",
+            "title": "银行-单据查询",
+            "description": "银行-单据查询",
+            "method": "POST",
+            "baseUrl": "${KINGDEE_DOMAIN:}",
+            "path": "/K3Cloud/Kingdee.BOS.WebApi.ServicesStub.DynamicFormService.ExecuteBillQuery",
+            "requestBody": {
+                "description": "bd_bank_execute_bill_query",
+                "required": true,
+                "contentType": "application/json",
+                "schema": {
+                    "type": "object",
+                    "properties": {
+                        "data": {
+                            "type": "object",
+                            "required": [
+                                "FormId",
+                                "FieldKeys"
+                            ],
+                            "properties": {
+                                "FormId": {
+                                    "type": "string",
+                                    "description": "It must be a fixed value",
+                                    "const": "BD_BANK",
+                                    "default": "BD_BANK"
+                                },
+                                "FieldKeys": {
+                                    "type": "string",
+                                    "description": "需查询的字段key集合"
+                                },
+                                "FilterString": {
+                                    "type": "string",
+                                    "description": "过滤条件"
+                                },
+                                "OrderString": {
+                                    "type": "string",
+                                    "description": "排序字段"
+                                },
+                                "TopRowCount": {
+                                    "type": "boolean",
+                                    "description": "返回总行数"
+                                },
+                                "StartRow": {
+                                    "type": "integer",
+                                    "description": "开始行索引"
+                                },
+                                "Limit": {
+                                    "type": "integer",
+                                    "description": "最大行数"
+                                },
+                                "SubSystemId": {
+                                    "type": "string",
+                                    "description": "表单所在的子系统内码"
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "data"
+                    ]
+                }
+            },
+            "enabled": true
+        },
+        {
+            "name": "bd_customer_view",
+            "title": "客户-查看",
+            "description": "客户-查看",
+            "method": "POST",
+            "baseUrl": "${KINGDEE_DOMAIN:}",
+            "path": "/K3Cloud/Kingdee.BOS.WebApi.ServicesStub.DynamicFormService.View",
+            "requestBody": {
+                "description": "bd_customer_view",
+                "required": true,
+                "contentType": "application/json",
+                "schema": {
+                    "type": "object",
+                    "properties": {
+                        "formid": {
+                            "type": "string",
+                            "description": "It must be a fixed value",
+                            "const": "BD_Customer",
+                            "default": "BD_Customer"
+                        },
+                        "data": {
+                            "type": "object",
+                            "required": [
+                                "CreateOrgId",
+                                "Number",
+                                "Id",
+                                "IsSortBySeq"
+                            ],
+                            "properties": {
+                                "CreateOrgId": {
+                                    "type": "integer",
+                                    "description": "创建者组织内码"
+                                },
+                                "Number": {
+                                    "type": "string",
+                                    "description": "单据编码，字符串类型"
+                                },
+                                "Id": {
+                                    "type": "string",
+                                    "description": "表单内码"
+                                },
+                                "IsSortBySeq": {
+                                    "type": "boolean",
+                                    "description": "单据体是否按序号排序"
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "formid",
+                        "data"
+                    ]
+                }
+            },
+            "enabled": true
+        },
+        {
+            "name": "bd_customer_execute_bill_query",
+            "title": "客户-单据查询",
+            "description": "客户-单据查询",
+            "method": "POST",
+            "baseUrl": "${KINGDEE_DOMAIN:}",
+            "path": "/K3Cloud/Kingdee.BOS.WebApi.ServicesStub.DynamicFormService.ExecuteBillQuery",
+            "requestBody": {
+                "description": "bd_customer_execute_bill_query",
+                "required": true,
+                "contentType": "application/json",
+                "schema": {
+                    "type": "object",
+                    "properties": {
+                        "data": {
+                            "type": "object",
+                            "required": [
+                                "FormId",
+                                "FieldKeys"
+                            ],
+                            "properties": {
+                                "FormId": {
+                                    "type": "string",
+                                    "description": "It must be a fixed value",
+                                    "const": "BD_Customer",
+                                    "default": "BD_Customer"
+                                },
+                                "FieldKeys": {
+                                    "type": "string",
+                                    "description": "需查询的字段key集合"
+                                },
+                                "FilterString": {
+                                    "type": "string",
+                                    "description": "过滤条件"
+                                },
+                                "OrderString": {
+                                    "type": "string",
+                                    "description": "排序字段"
+                                },
+                                "TopRowCount": {
+                                    "type": "boolean",
+                                    "description": "返回总行数"
+                                },
+                                "StartRow": {
+                                    "type": "integer",
+                                    "description": "开始行索引"
+                                },
+                                "Limit": {
+                                    "type": "integer",
+                                    "description": "最大行数"
+                                },
+                                "SubSystemId": {
+                                    "type": "string",
+                                    "description": "表单所在的子系统内码"
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "data"
+                    ]
+                }
+            },
+            "enabled": true
+        },
+        {
+            "name": "bd_department_view",
+            "title": "部门-查看",
+            "description": "部门-查看",
+            "method": "POST",
+            "baseUrl": "${KINGDEE_DOMAIN:}",
+            "path": "/K3Cloud/Kingdee.BOS.WebApi.ServicesStub.DynamicFormService.View",
+            "requestBody": {
+                "description": "bd_department_view",
+                "required": true,
+                "contentType": "application/json",
+                "schema": {
+                    "type": "object",
+                    "properties": {
+                        "formid": {
+                            "type": "string",
+                            "description": "It must be a fixed value",
+                            "const": "BD_Department",
+                            "default": "BD_Department"
+                        },
+                        "data": {
+                            "type": "object",
+                            "required": [
+                                "CreateOrgId",
+                                "Number",
+                                "Id",
+                                "IsSortBySeq"
+                            ],
+                            "properties": {
+                                "CreateOrgId": {
+                                    "type": "integer",
+                                    "description": "创建者组织内码"
+                                },
+                                "Number": {
+                                    "type": "string",
+                                    "description": "单据编码，字符串类型"
+                                },
+                                "Id": {
+                                    "type": "string",
+                                    "description": "表单内码"
+                                },
+                                "IsSortBySeq": {
+                                    "type": "boolean",
+                                    "description": "单据体是否按序号排序"
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "formid",
+                        "data"
+                    ]
+                }
+            },
+            "enabled": true
+        },
+        {
+            "name": "bd_department_execute_bill_query",
+            "title": "部门-单据查询",
+            "description": "部门-单据查询",
+            "method": "POST",
+            "baseUrl": "${KINGDEE_DOMAIN:}",
+            "path": "/K3Cloud/Kingdee.BOS.WebApi.ServicesStub.DynamicFormService.ExecuteBillQuery",
+            "requestBody": {
+                "description": "bd_department_execute_bill_query",
+                "required": true,
+                "contentType": "application/json",
+                "schema": {
+                    "type": "object",
+                    "properties": {
+                        "data": {
+                            "type": "object",
+                            "required": [
+                                "FormId",
+                                "FieldKeys"
+                            ],
+                            "properties": {
+                                "FormId": {
+                                    "type": "string",
+                                    "description": "It must be a fixed value",
+                                    "const": "BD_Department",
+                                    "default": "BD_Department"
+                                },
+                                "FieldKeys": {
+                                    "type": "string",
+                                    "description": "需查询的字段key集合"
+                                },
+                                "FilterString": {
+                                    "type": "string",
+                                    "description": "过滤条件"
+                                },
+                                "OrderString": {
+                                    "type": "string",
+                                    "description": "排序字段"
+                                },
+                                "TopRowCount": {
+                                    "type": "boolean",
+                                    "description": "返回总行数"
+                                },
+                                "StartRow": {
+                                    "type": "integer",
+                                    "description": "开始行索引"
+                                },
+                                "Limit": {
+                                    "type": "integer",
+                                    "description": "最大行数"
+                                },
+                                "SubSystemId": {
+                                    "type": "string",
+                                    "description": "表单所在的子系统内码"
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "data"
+                    ]
+                }
+            },
+            "enabled": true
+        },
+        {
+            "name": "bd_empinfo_view",
+            "title": "员工-查看",
+            "description": "员工-查看",
+            "method": "POST",
+            "baseUrl": "${KINGDEE_DOMAIN:}",
+            "path": "/K3Cloud/Kingdee.BOS.WebApi.ServicesStub.DynamicFormService.View",
+            "requestBody": {
+                "description": "bd_empinfo_view",
+                "required": true,
+                "contentType": "application/json",
+                "schema": {
+                    "type": "object",
+                    "properties": {
+                        "formid": {
+                            "type": "string",
+                            "description": "It must be a fixed value",
+                            "const": "BD_Empinfo",
+                            "default": "BD_Empinfo"
+                        },
+                        "data": {
+                            "type": "object",
+                            "required": [
+                                "CreateOrgId",
+                                "Number",
+                                "Id",
+                                "IsSortBySeq"
+                            ],
+                            "properties": {
+                                "CreateOrgId": {
+                                    "type": "integer",
+                                    "description": "创建者组织内码"
+                                },
+                                "Number": {
+                                    "type": "string",
+                                    "description": "单据编码，字符串类型"
+                                },
+                                "Id": {
+                                    "type": "string",
+                                    "description": "表单内码"
+                                },
+                                "IsSortBySeq": {
+                                    "type": "boolean",
+                                    "description": "单据体是否按序号排序"
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "formid",
+                        "data"
+                    ]
+                }
+            },
+            "enabled": true
+        },
+        {
+            "name": "bd_empinfo_execute_bill_query",
+            "title": "员工-单据查询",
+            "description": "员工-单据查询",
+            "method": "POST",
+            "baseUrl": "${KINGDEE_DOMAIN:}",
+            "path": "/K3Cloud/Kingdee.BOS.WebApi.ServicesStub.DynamicFormService.ExecuteBillQuery",
+            "requestBody": {
+                "description": "bd_empinfo_execute_bill_query",
+                "required": true,
+                "contentType": "application/json",
+                "schema": {
+                    "type": "object",
+                    "properties": {
+                        "data": {
+                            "type": "object",
+                            "required": [
+                                "FormId",
+                                "FieldKeys"
+                            ],
+                            "properties": {
+                                "FormId": {
+                                    "type": "string",
+                                    "description": "It must be a fixed value",
+                                    "const": "BD_Empinfo",
+                                    "default": "BD_Empinfo"
+                                },
+                                "FieldKeys": {
+                                    "type": "string",
+                                    "description": "需查询的字段key集合"
+                                },
+                                "FilterString": {
+                                    "type": "string",
+                                    "description": "过滤条件"
+                                },
+                                "OrderString": {
+                                    "type": "string",
+                                    "description": "排序字段"
+                                },
+                                "TopRowCount": {
+                                    "type": "boolean",
+                                    "description": "返回总行数"
+                                },
+                                "StartRow": {
+                                    "type": "integer",
+                                    "description": "开始行索引"
+                                },
+                                "Limit": {
+                                    "type": "integer",
+                                    "description": "最大行数"
+                                },
+                                "SubSystemId": {
+                                    "type": "string",
+                                    "description": "表单所在的子系统内码"
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "data"
+                    ]
+                }
+            },
+            "enabled": true
+        },
+        {
+            "name": "bd_kd100_logistics_com_execute_bill_query",
+            "title": "快递100物流公司-单据查询",
+            "description": "快递100物流公司-单据查询",
+            "method": "POST",
+            "baseUrl": "${KINGDEE_DOMAIN:}",
+            "path": "/K3Cloud/Kingdee.BOS.WebApi.ServicesStub.DynamicFormService.ExecuteBillQuery",
+            "requestBody": {
+                "description": "bd_kd100_logistics_com_execute_bill_query",
+                "required": true,
+                "contentType": "application/json",
+                "schema": {
+                    "type": "object",
+                    "properties": {
+                        "data": {
+                            "type": "object",
+                            "required": [
+                                "FormId",
+                                "FieldKeys"
+                            ],
+                            "properties": {
+                                "FormId": {
+                                    "type": "string",
+                                    "description": "It must be a fixed value",
+                                    "const": "BD_KD100LogisticsCom",
+                                    "default": "BD_KD100LogisticsCom"
+                                },
+                                "FieldKeys": {
+                                    "type": "string",
+                                    "description": "需查询的字段key集合"
+                                },
+                                "FilterString": {
+                                    "type": "string",
+                                    "description": "过滤条件"
+                                },
+                                "OrderString": {
+                                    "type": "string",
+                                    "description": "排序字段"
+                                },
+                                "TopRowCount": {
+                                    "type": "boolean",
+                                    "description": "返回总行数"
+                                },
+                                "StartRow": {
+                                    "type": "integer",
+                                    "description": "开始行索引"
+                                },
+                                "Limit": {
+                                    "type": "integer",
+                                    "description": "最大行数"
+                                },
+                                "SubSystemId": {
+                                    "type": "string",
+                                    "description": "表单所在的子系统内码"
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "data"
+                    ]
+                }
+            },
+            "enabled": true
+        },
+        {
+            "name": "bd_material_view",
+            "title": "物料-查看",
+            "description": "物料-查看",
+            "method": "POST",
+            "baseUrl": "${KINGDEE_DOMAIN:}",
+            "path": "/K3Cloud/Kingdee.BOS.WebApi.ServicesStub.DynamicFormService.View",
+            "requestBody": {
+                "description": "bd_material_view",
+                "required": true,
+                "contentType": "application/json",
+                "schema": {
+                    "type": "object",
+                    "properties": {
+                        "formid": {
+                            "type": "string",
+                            "description": "It must be a fixed value",
+                            "const": "BD_MATERIAL",
+                            "default": "BD_MATERIAL"
+                        },
+                        "data": {
+                            "type": "object",
+                            "required": [
+                                "CreateOrgId",
+                                "Number",
+                                "Id",
+                                "IsSortBySeq"
+                            ],
+                            "properties": {
+                                "CreateOrgId": {
+                                    "type": "integer",
+                                    "description": "创建者组织内码"
+                                },
+                                "Number": {
+                                    "type": "string",
+                                    "description": "单据编码，字符串类型"
+                                },
+                                "Id": {
+                                    "type": "string",
+                                    "description": "表单内码"
+                                },
+                                "IsSortBySeq": {
+                                    "type": "boolean",
+                                    "description": "单据体是否按序号排序"
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "formid",
+                        "data"
+                    ]
+                }
+            },
+            "enabled": true
+        },
+        {
+            "name": "bd_material_execute_bill_query",
+            "title": "物料-单据查询",
+            "description": "物料-单据查询",
+            "method": "POST",
+            "baseUrl": "${KINGDEE_DOMAIN:}",
+            "path": "/K3Cloud/Kingdee.BOS.WebApi.ServicesStub.DynamicFormService.ExecuteBillQuery",
+            "requestBody": {
+                "description": "bd_material_execute_bill_query",
+                "required": true,
+                "contentType": "application/json",
+                "schema": {
+                    "type": "object",
+                    "properties": {
+                        "data": {
+                            "type": "object",
+                            "required": [
+                                "FormId",
+                                "FieldKeys"
+                            ],
+                            "properties": {
+                                "FormId": {
+                                    "type": "string",
+                                    "description": "It must be a fixed value",
+                                    "const": "BD_MATERIAL",
+                                    "default": "BD_MATERIAL"
+                                },
+                                "FieldKeys": {
+                                    "type": "string",
+                                    "description": "需查询的字段key集合"
+                                },
+                                "FilterString": {
+                                    "type": "string",
+                                    "description": "过滤条件"
+                                },
+                                "OrderString": {
+                                    "type": "string",
+                                    "description": "排序字段"
+                                },
+                                "TopRowCount": {
+                                    "type": "boolean",
+                                    "description": "返回总行数"
+                                },
+                                "StartRow": {
+                                    "type": "integer",
+                                    "description": "开始行索引"
+                                },
+                                "Limit": {
+                                    "type": "integer",
+                                    "description": "最大行数"
+                                },
+                                "SubSystemId": {
+                                    "type": "string",
+                                    "description": "表单所在的子系统内码"
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "data"
+                    ]
+                }
+            },
+            "enabled": true
+        },
+        {
+            "name": "bd_newstaff_view",
+            "title": "员工任岗信息-查看",
+            "description": "员工任岗信息-查看",
+            "method": "POST",
+            "baseUrl": "${KINGDEE_DOMAIN:}",
+            "path": "/K3Cloud/Kingdee.BOS.WebApi.ServicesStub.DynamicFormService.View",
+            "requestBody": {
+                "description": "bd_newstaff_view",
+                "required": true,
+                "contentType": "application/json",
+                "schema": {
+                    "type": "object",
+                    "properties": {
+                        "formid": {
+                            "type": "string",
+                            "description": "It must be a fixed value",
+                            "const": "BD_NEWSTAFF",
+                            "default": "BD_NEWSTAFF"
+                        },
+                        "data": {
+                            "type": "object",
+                            "required": [
+                                "CreateOrgId",
+                                "Number",
+                                "Id",
+                                "IsSortBySeq"
+                            ],
+                            "properties": {
+                                "CreateOrgId": {
+                                    "type": "integer",
+                                    "description": "创建者组织内码"
+                                },
+                                "Number": {
+                                    "type": "string",
+                                    "description": "单据编码，字符串类型"
+                                },
+                                "Id": {
+                                    "type": "string",
+                                    "description": "表单内码"
+                                },
+                                "IsSortBySeq": {
+                                    "type": "boolean",
+                                    "description": "单据体是否按序号排序"
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "formid",
+                        "data"
+                    ]
+                }
+            },
+            "enabled": true
+        },
+        {
+            "name": "bd_newstaff_execute_bill_query",
+            "title": "员工任岗信息-单据查询",
+            "description": "员工任岗信息-单据查询",
+            "method": "POST",
+            "baseUrl": "${KINGDEE_DOMAIN:}",
+            "path": "/K3Cloud/Kingdee.BOS.WebApi.ServicesStub.DynamicFormService.ExecuteBillQuery",
+            "requestBody": {
+                "description": "bd_newstaff_execute_bill_query",
+                "required": true,
+                "contentType": "application/json",
+                "schema": {
+                    "type": "object",
+                    "properties": {
+                        "data": {
+                            "type": "object",
+                            "required": [
+                                "FormId",
+                                "FieldKeys"
+                            ],
+                            "properties": {
+                                "FormId": {
+                                    "type": "string",
+                                    "description": "It must be a fixed value",
+                                    "const": "BD_NEWSTAFF",
+                                    "default": "BD_NEWSTAFF"
+                                },
+                                "FieldKeys": {
+                                    "type": "string",
+                                    "description": "需查询的字段key集合"
+                                },
+                                "FilterString": {
+                                    "type": "string",
+                                    "description": "过滤条件"
+                                },
+                                "OrderString": {
+                                    "type": "string",
+                                    "description": "排序字段"
+                                },
+                                "TopRowCount": {
+                                    "type": "boolean",
+                                    "description": "返回总行数"
+                                },
+                                "StartRow": {
+                                    "type": "integer",
+                                    "description": "开始行索引"
+                                },
+                                "Limit": {
+                                    "type": "integer",
+                                    "description": "最大行数"
+                                },
+                                "SubSystemId": {
+                                    "type": "string",
+                                    "description": "表单所在的子系统内码"
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "data"
+                    ]
+                }
+            },
+            "enabled": true
+        }
+    ]
+}

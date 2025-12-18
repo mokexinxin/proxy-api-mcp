@@ -1,0 +1,923 @@
+{
+    "version": "1.1.5",
+    "globals": {
+        "timeout": 30000,
+        "headers": {
+            "User-Agent": "DefinesysMCP/1.0"
+        }
+    },
+    "tools": [
+        {
+            "name": "sfc_abnor_production_view",
+            "title": "生产异常原因-查看",
+            "description": "生产异常原因-查看",
+            "method": "POST",
+            "baseUrl": "${KINGDEE_DOMAIN:}",
+            "path": "/K3Cloud/Kingdee.BOS.WebApi.ServicesStub.DynamicFormService.View",
+            "requestBody": {
+                "description": "sfc_abnor_production_view",
+                "required": true,
+                "contentType": "application/json",
+                "schema": {
+                    "type": "object",
+                    "properties": {
+                        "formid": {
+                            "type": "string",
+                            "description": "It must be a fixed value",
+                            "const": "SFC_AbnorProduction",
+                            "default": "SFC_AbnorProduction"
+                        },
+                        "data": {
+                            "type": "object",
+                            "required": [
+                                "CreateOrgId",
+                                "Number",
+                                "Id",
+                                "IsSortBySeq"
+                            ],
+                            "properties": {
+                                "CreateOrgId": {
+                                    "type": "integer",
+                                    "description": "创建者组织内码"
+                                },
+                                "Number": {
+                                    "type": "string",
+                                    "description": "单据编码，字符串类型"
+                                },
+                                "Id": {
+                                    "type": "string",
+                                    "description": "表单内码"
+                                },
+                                "IsSortBySeq": {
+                                    "type": "boolean",
+                                    "description": "单据体是否按序号排序"
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "formid",
+                        "data"
+                    ]
+                }
+            },
+            "enabled": true
+        },
+        {
+            "name": "sfc_abnor_production_execute_bill_query",
+            "title": "生产异常原因-单据查询",
+            "description": "生产异常原因-单据查询",
+            "method": "POST",
+            "baseUrl": "${KINGDEE_DOMAIN:}",
+            "path": "/K3Cloud/Kingdee.BOS.WebApi.ServicesStub.DynamicFormService.ExecuteBillQuery",
+            "requestBody": {
+                "description": "sfc_abnor_production_execute_bill_query",
+                "required": true,
+                "contentType": "application/json",
+                "schema": {
+                    "type": "object",
+                    "properties": {
+                        "data": {
+                            "type": "object",
+                            "required": [
+                                "FormId",
+                                "FieldKeys"
+                            ],
+                            "properties": {
+                                "FormId": {
+                                    "type": "string",
+                                    "description": "It must be a fixed value",
+                                    "const": "SFC_AbnorProduction",
+                                    "default": "SFC_AbnorProduction"
+                                },
+                                "FieldKeys": {
+                                    "type": "string",
+                                    "description": "需查询的字段key集合"
+                                },
+                                "FilterString": {
+                                    "type": "string",
+                                    "description": "过滤条件"
+                                },
+                                "OrderString": {
+                                    "type": "string",
+                                    "description": "排序字段"
+                                },
+                                "TopRowCount": {
+                                    "type": "boolean",
+                                    "description": "返回总行数"
+                                },
+                                "StartRow": {
+                                    "type": "integer",
+                                    "description": "开始行索引"
+                                },
+                                "Limit": {
+                                    "type": "integer",
+                                    "description": "最大行数"
+                                },
+                                "SubSystemId": {
+                                    "type": "string",
+                                    "description": "表单所在的子系统内码"
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "data"
+                    ]
+                }
+            },
+            "enabled": true
+        },
+        {
+            "name": "sfc_alert_type_view",
+            "title": "生产事件管理-查看",
+            "description": "生产事件管理-查看",
+            "method": "POST",
+            "baseUrl": "${KINGDEE_DOMAIN:}",
+            "path": "/K3Cloud/Kingdee.BOS.WebApi.ServicesStub.DynamicFormService.View",
+            "requestBody": {
+                "description": "sfc_alert_type_view",
+                "required": true,
+                "contentType": "application/json",
+                "schema": {
+                    "type": "object",
+                    "properties": {
+                        "formid": {
+                            "type": "string",
+                            "description": "It must be a fixed value",
+                            "const": "SFC_AlertType",
+                            "default": "SFC_AlertType"
+                        },
+                        "data": {
+                            "type": "object",
+                            "required": [
+                                "CreateOrgId",
+                                "Number",
+                                "Id",
+                                "IsSortBySeq"
+                            ],
+                            "properties": {
+                                "CreateOrgId": {
+                                    "type": "integer",
+                                    "description": "创建者组织内码"
+                                },
+                                "Number": {
+                                    "type": "string",
+                                    "description": "单据编码，字符串类型"
+                                },
+                                "Id": {
+                                    "type": "string",
+                                    "description": "表单内码"
+                                },
+                                "IsSortBySeq": {
+                                    "type": "boolean",
+                                    "description": "单据体是否按序号排序"
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "formid",
+                        "data"
+                    ]
+                }
+            },
+            "enabled": true
+        },
+        {
+            "name": "sfc_alert_type_execute_bill_query",
+            "title": "生产事件管理-单据查询",
+            "description": "生产事件管理-单据查询",
+            "method": "POST",
+            "baseUrl": "${KINGDEE_DOMAIN:}",
+            "path": "/K3Cloud/Kingdee.BOS.WebApi.ServicesStub.DynamicFormService.ExecuteBillQuery",
+            "requestBody": {
+                "description": "sfc_alert_type_execute_bill_query",
+                "required": true,
+                "contentType": "application/json",
+                "schema": {
+                    "type": "object",
+                    "properties": {
+                        "data": {
+                            "type": "object",
+                            "required": [
+                                "FormId",
+                                "FieldKeys"
+                            ],
+                            "properties": {
+                                "FormId": {
+                                    "type": "string",
+                                    "description": "It must be a fixed value",
+                                    "const": "SFC_AlertType",
+                                    "default": "SFC_AlertType"
+                                },
+                                "FieldKeys": {
+                                    "type": "string",
+                                    "description": "需查询的字段key集合"
+                                },
+                                "FilterString": {
+                                    "type": "string",
+                                    "description": "过滤条件"
+                                },
+                                "OrderString": {
+                                    "type": "string",
+                                    "description": "排序字段"
+                                },
+                                "TopRowCount": {
+                                    "type": "boolean",
+                                    "description": "返回总行数"
+                                },
+                                "StartRow": {
+                                    "type": "integer",
+                                    "description": "开始行索引"
+                                },
+                                "Limit": {
+                                    "type": "integer",
+                                    "description": "最大行数"
+                                },
+                                "SubSystemId": {
+                                    "type": "string",
+                                    "description": "表单所在的子系统内码"
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "data"
+                    ]
+                }
+            },
+            "enabled": true
+        },
+        {
+            "name": "sfc_dispatch_detail_view",
+            "title": "派工明细-查看",
+            "description": "派工明细-查看",
+            "method": "POST",
+            "baseUrl": "${KINGDEE_DOMAIN:}",
+            "path": "/K3Cloud/Kingdee.BOS.WebApi.ServicesStub.DynamicFormService.View",
+            "requestBody": {
+                "description": "sfc_dispatch_detail_view",
+                "required": true,
+                "contentType": "application/json",
+                "schema": {
+                    "type": "object",
+                    "properties": {
+                        "formid": {
+                            "type": "string",
+                            "description": "It must be a fixed value",
+                            "const": "SFC_DispatchDetail",
+                            "default": "SFC_DispatchDetail"
+                        },
+                        "data": {
+                            "type": "object",
+                            "required": [
+                                "CreateOrgId",
+                                "Number",
+                                "Id",
+                                "IsSortBySeq"
+                            ],
+                            "properties": {
+                                "CreateOrgId": {
+                                    "type": "integer",
+                                    "description": "创建者组织内码"
+                                },
+                                "Number": {
+                                    "type": "string",
+                                    "description": "单据编码，字符串类型"
+                                },
+                                "Id": {
+                                    "type": "string",
+                                    "description": "表单内码"
+                                },
+                                "IsSortBySeq": {
+                                    "type": "boolean",
+                                    "description": "单据体是否按序号排序"
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "formid",
+                        "data"
+                    ]
+                }
+            },
+            "enabled": true
+        },
+        {
+            "name": "sfc_dispatch_detail_execute_bill_query",
+            "title": "派工明细-单据查询",
+            "description": "派工明细-单据查询",
+            "method": "POST",
+            "baseUrl": "${KINGDEE_DOMAIN:}",
+            "path": "/K3Cloud/Kingdee.BOS.WebApi.ServicesStub.DynamicFormService.ExecuteBillQuery",
+            "requestBody": {
+                "description": "sfc_dispatch_detail_execute_bill_query",
+                "required": true,
+                "contentType": "application/json",
+                "schema": {
+                    "type": "object",
+                    "properties": {
+                        "data": {
+                            "type": "object",
+                            "required": [
+                                "FormId",
+                                "FieldKeys"
+                            ],
+                            "properties": {
+                                "FormId": {
+                                    "type": "string",
+                                    "description": "It must be a fixed value",
+                                    "const": "SFC_DispatchDetail",
+                                    "default": "SFC_DispatchDetail"
+                                },
+                                "FieldKeys": {
+                                    "type": "string",
+                                    "description": "需查询的字段key集合"
+                                },
+                                "FilterString": {
+                                    "type": "string",
+                                    "description": "过滤条件"
+                                },
+                                "OrderString": {
+                                    "type": "string",
+                                    "description": "排序字段"
+                                },
+                                "TopRowCount": {
+                                    "type": "boolean",
+                                    "description": "返回总行数"
+                                },
+                                "StartRow": {
+                                    "type": "integer",
+                                    "description": "开始行索引"
+                                },
+                                "Limit": {
+                                    "type": "integer",
+                                    "description": "最大行数"
+                                },
+                                "SubSystemId": {
+                                    "type": "string",
+                                    "description": "表单所在的子系统内码"
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "data"
+                    ]
+                }
+            },
+            "enabled": true
+        },
+        {
+            "name": "sfc_load_unload_detail_execute_bill_query",
+            "title": "上下料流水表-单据查询",
+            "description": "上下料流水表-单据查询",
+            "method": "POST",
+            "baseUrl": "${KINGDEE_DOMAIN:}",
+            "path": "/K3Cloud/Kingdee.BOS.WebApi.ServicesStub.DynamicFormService.ExecuteBillQuery",
+            "requestBody": {
+                "description": "sfc_load_unload_detail_execute_bill_query",
+                "required": true,
+                "contentType": "application/json",
+                "schema": {
+                    "type": "object",
+                    "properties": {
+                        "data": {
+                            "type": "object",
+                            "required": [
+                                "FormId",
+                                "FieldKeys"
+                            ],
+                            "properties": {
+                                "FormId": {
+                                    "type": "string",
+                                    "description": "It must be a fixed value",
+                                    "const": "SFC_LoadUnloadDetail",
+                                    "default": "SFC_LoadUnloadDetail"
+                                },
+                                "FieldKeys": {
+                                    "type": "string",
+                                    "description": "需查询的字段key集合"
+                                },
+                                "FilterString": {
+                                    "type": "string",
+                                    "description": "过滤条件"
+                                },
+                                "OrderString": {
+                                    "type": "string",
+                                    "description": "排序字段"
+                                },
+                                "TopRowCount": {
+                                    "type": "boolean",
+                                    "description": "返回总行数"
+                                },
+                                "StartRow": {
+                                    "type": "integer",
+                                    "description": "开始行索引"
+                                },
+                                "Limit": {
+                                    "type": "integer",
+                                    "description": "最大行数"
+                                },
+                                "SubSystemId": {
+                                    "type": "string",
+                                    "description": "表单所在的子系统内码"
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "data"
+                    ]
+                }
+            },
+            "enabled": true
+        },
+        {
+            "name": "sfc_operation_rejects_view",
+            "title": "工序不良品明细-查看",
+            "description": "工序不良品明细-查看",
+            "method": "POST",
+            "baseUrl": "${KINGDEE_DOMAIN:}",
+            "path": "/K3Cloud/Kingdee.BOS.WebApi.ServicesStub.DynamicFormService.View",
+            "requestBody": {
+                "description": "sfc_operation_rejects_view",
+                "required": true,
+                "contentType": "application/json",
+                "schema": {
+                    "type": "object",
+                    "properties": {
+                        "formid": {
+                            "type": "string",
+                            "description": "It must be a fixed value",
+                            "const": "SFC_OperationRejects",
+                            "default": "SFC_OperationRejects"
+                        },
+                        "data": {
+                            "type": "object",
+                            "required": [
+                                "CreateOrgId",
+                                "Number",
+                                "Id",
+                                "IsSortBySeq"
+                            ],
+                            "properties": {
+                                "CreateOrgId": {
+                                    "type": "integer",
+                                    "description": "创建者组织内码"
+                                },
+                                "Number": {
+                                    "type": "string",
+                                    "description": "单据编码，字符串类型"
+                                },
+                                "Id": {
+                                    "type": "string",
+                                    "description": "表单内码"
+                                },
+                                "IsSortBySeq": {
+                                    "type": "boolean",
+                                    "description": "单据体是否按序号排序"
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "formid",
+                        "data"
+                    ]
+                }
+            },
+            "enabled": true
+        },
+        {
+            "name": "sfc_operation_rejects_execute_bill_query",
+            "title": "工序不良品明细-单据查询",
+            "description": "工序不良品明细-单据查询",
+            "method": "POST",
+            "baseUrl": "${KINGDEE_DOMAIN:}",
+            "path": "/K3Cloud/Kingdee.BOS.WebApi.ServicesStub.DynamicFormService.ExecuteBillQuery",
+            "requestBody": {
+                "description": "sfc_operation_rejects_execute_bill_query",
+                "required": true,
+                "contentType": "application/json",
+                "schema": {
+                    "type": "object",
+                    "properties": {
+                        "data": {
+                            "type": "object",
+                            "required": [
+                                "FormId",
+                                "FieldKeys"
+                            ],
+                            "properties": {
+                                "FormId": {
+                                    "type": "string",
+                                    "description": "It must be a fixed value",
+                                    "const": "SFC_OperationRejects",
+                                    "default": "SFC_OperationRejects"
+                                },
+                                "FieldKeys": {
+                                    "type": "string",
+                                    "description": "需查询的字段key集合"
+                                },
+                                "FilterString": {
+                                    "type": "string",
+                                    "description": "过滤条件"
+                                },
+                                "OrderString": {
+                                    "type": "string",
+                                    "description": "排序字段"
+                                },
+                                "TopRowCount": {
+                                    "type": "boolean",
+                                    "description": "返回总行数"
+                                },
+                                "StartRow": {
+                                    "type": "integer",
+                                    "description": "开始行索引"
+                                },
+                                "Limit": {
+                                    "type": "integer",
+                                    "description": "最大行数"
+                                },
+                                "SubSystemId": {
+                                    "type": "string",
+                                    "description": "表单所在的子系统内码"
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "data"
+                    ]
+                }
+            },
+            "enabled": true
+        },
+        {
+            "name": "sfc_alert_bill_view",
+            "title": "现场异常处理单-查看",
+            "description": "现场异常处理单-查看",
+            "method": "POST",
+            "baseUrl": "${KINGDEE_DOMAIN:}",
+            "path": "/K3Cloud/Kingdee.BOS.WebApi.ServicesStub.DynamicFormService.View",
+            "requestBody": {
+                "description": "sfc_alert_bill_view",
+                "required": true,
+                "contentType": "application/json",
+                "schema": {
+                    "type": "object",
+                    "properties": {
+                        "formid": {
+                            "type": "string",
+                            "description": "It must be a fixed value",
+                            "const": "SFC_AlertBill",
+                            "default": "SFC_AlertBill"
+                        },
+                        "data": {
+                            "type": "object",
+                            "required": [
+                                "CreateOrgId",
+                                "Number",
+                                "Id",
+                                "IsSortBySeq"
+                            ],
+                            "properties": {
+                                "CreateOrgId": {
+                                    "type": "integer",
+                                    "description": "创建者组织内码"
+                                },
+                                "Number": {
+                                    "type": "string",
+                                    "description": "单据编码，字符串类型"
+                                },
+                                "Id": {
+                                    "type": "string",
+                                    "description": "表单内码"
+                                },
+                                "IsSortBySeq": {
+                                    "type": "boolean",
+                                    "description": "单据体是否按序号排序"
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "formid",
+                        "data"
+                    ]
+                }
+            },
+            "enabled": true
+        },
+        {
+            "name": "sfc_alert_bill_execute_bill_query",
+            "title": "现场异常处理单-单据查询",
+            "description": "现场异常处理单-单据查询",
+            "method": "POST",
+            "baseUrl": "${KINGDEE_DOMAIN:}",
+            "path": "/K3Cloud/Kingdee.BOS.WebApi.ServicesStub.DynamicFormService.ExecuteBillQuery",
+            "requestBody": {
+                "description": "sfc_alert_bill_execute_bill_query",
+                "required": true,
+                "contentType": "application/json",
+                "schema": {
+                    "type": "object",
+                    "properties": {
+                        "data": {
+                            "type": "object",
+                            "required": [
+                                "FormId",
+                                "FieldKeys"
+                            ],
+                            "properties": {
+                                "FormId": {
+                                    "type": "string",
+                                    "description": "It must be a fixed value",
+                                    "const": "SFC_AlertBill",
+                                    "default": "SFC_AlertBill"
+                                },
+                                "FieldKeys": {
+                                    "type": "string",
+                                    "description": "需查询的字段key集合"
+                                },
+                                "FilterString": {
+                                    "type": "string",
+                                    "description": "过滤条件"
+                                },
+                                "OrderString": {
+                                    "type": "string",
+                                    "description": "排序字段"
+                                },
+                                "TopRowCount": {
+                                    "type": "boolean",
+                                    "description": "返回总行数"
+                                },
+                                "StartRow": {
+                                    "type": "integer",
+                                    "description": "开始行索引"
+                                },
+                                "Limit": {
+                                    "type": "integer",
+                                    "description": "最大行数"
+                                },
+                                "SubSystemId": {
+                                    "type": "string",
+                                    "description": "表单所在的子系统内码"
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "data"
+                    ]
+                }
+            },
+            "enabled": true
+        },
+        {
+            "name": "sfc_bomsmt_view",
+            "title": "站位表-查看",
+            "description": "站位表-查看",
+            "method": "POST",
+            "baseUrl": "${KINGDEE_DOMAIN:}",
+            "path": "/K3Cloud/Kingdee.BOS.WebApi.ServicesStub.DynamicFormService.View",
+            "requestBody": {
+                "description": "sfc_bomsmt_view",
+                "required": true,
+                "contentType": "application/json",
+                "schema": {
+                    "type": "object",
+                    "properties": {
+                        "formid": {
+                            "type": "string",
+                            "description": "It must be a fixed value",
+                            "const": "SFC_BOMSMT",
+                            "default": "SFC_BOMSMT"
+                        },
+                        "data": {
+                            "type": "object",
+                            "required": [
+                                "CreateOrgId",
+                                "Number",
+                                "Id",
+                                "IsSortBySeq"
+                            ],
+                            "properties": {
+                                "CreateOrgId": {
+                                    "type": "integer",
+                                    "description": "创建者组织内码"
+                                },
+                                "Number": {
+                                    "type": "string",
+                                    "description": "单据编码，字符串类型"
+                                },
+                                "Id": {
+                                    "type": "string",
+                                    "description": "表单内码"
+                                },
+                                "IsSortBySeq": {
+                                    "type": "boolean",
+                                    "description": "单据体是否按序号排序"
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "formid",
+                        "data"
+                    ]
+                }
+            },
+            "enabled": true
+        },
+        {
+            "name": "sfc_bomsmt_execute_bill_query",
+            "title": "站位表-单据查询",
+            "description": "站位表-单据查询",
+            "method": "POST",
+            "baseUrl": "${KINGDEE_DOMAIN:}",
+            "path": "/K3Cloud/Kingdee.BOS.WebApi.ServicesStub.DynamicFormService.ExecuteBillQuery",
+            "requestBody": {
+                "description": "sfc_bomsmt_execute_bill_query",
+                "required": true,
+                "contentType": "application/json",
+                "schema": {
+                    "type": "object",
+                    "properties": {
+                        "data": {
+                            "type": "object",
+                            "required": [
+                                "FormId",
+                                "FieldKeys"
+                            ],
+                            "properties": {
+                                "FormId": {
+                                    "type": "string",
+                                    "description": "It must be a fixed value",
+                                    "const": "SFC_BOMSMT",
+                                    "default": "SFC_BOMSMT"
+                                },
+                                "FieldKeys": {
+                                    "type": "string",
+                                    "description": "需查询的字段key集合"
+                                },
+                                "FilterString": {
+                                    "type": "string",
+                                    "description": "过滤条件"
+                                },
+                                "OrderString": {
+                                    "type": "string",
+                                    "description": "排序字段"
+                                },
+                                "TopRowCount": {
+                                    "type": "boolean",
+                                    "description": "返回总行数"
+                                },
+                                "StartRow": {
+                                    "type": "integer",
+                                    "description": "开始行索引"
+                                },
+                                "Limit": {
+                                    "type": "integer",
+                                    "description": "最大行数"
+                                },
+                                "SubSystemId": {
+                                    "type": "string",
+                                    "description": "表单所在的子系统内码"
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "data"
+                    ]
+                }
+            },
+            "enabled": true
+        },
+        {
+            "name": "sfc_borad_define_view",
+            "title": "看板定义-查看",
+            "description": "看板定义-查看",
+            "method": "POST",
+            "baseUrl": "${KINGDEE_DOMAIN:}",
+            "path": "/K3Cloud/Kingdee.BOS.WebApi.ServicesStub.DynamicFormService.View",
+            "requestBody": {
+                "description": "sfc_borad_define_view",
+                "required": true,
+                "contentType": "application/json",
+                "schema": {
+                    "type": "object",
+                    "properties": {
+                        "formid": {
+                            "type": "string",
+                            "description": "It must be a fixed value",
+                            "const": "SFC_BoradDefine",
+                            "default": "SFC_BoradDefine"
+                        },
+                        "data": {
+                            "type": "object",
+                            "required": [
+                                "CreateOrgId",
+                                "Number",
+                                "Id",
+                                "IsSortBySeq"
+                            ],
+                            "properties": {
+                                "CreateOrgId": {
+                                    "type": "integer",
+                                    "description": "创建者组织内码"
+                                },
+                                "Number": {
+                                    "type": "string",
+                                    "description": "单据编码，字符串类型"
+                                },
+                                "Id": {
+                                    "type": "string",
+                                    "description": "表单内码"
+                                },
+                                "IsSortBySeq": {
+                                    "type": "boolean",
+                                    "description": "单据体是否按序号排序"
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "formid",
+                        "data"
+                    ]
+                }
+            },
+            "enabled": true
+        },
+        {
+            "name": "sfc_borad_define_execute_bill_query",
+            "title": "看板定义-单据查询",
+            "description": "看板定义-单据查询",
+            "method": "POST",
+            "baseUrl": "${KINGDEE_DOMAIN:}",
+            "path": "/K3Cloud/Kingdee.BOS.WebApi.ServicesStub.DynamicFormService.ExecuteBillQuery",
+            "requestBody": {
+                "description": "sfc_borad_define_execute_bill_query",
+                "required": true,
+                "contentType": "application/json",
+                "schema": {
+                    "type": "object",
+                    "properties": {
+                        "data": {
+                            "type": "object",
+                            "required": [
+                                "FormId",
+                                "FieldKeys"
+                            ],
+                            "properties": {
+                                "FormId": {
+                                    "type": "string",
+                                    "description": "It must be a fixed value",
+                                    "const": "SFC_BoradDefine",
+                                    "default": "SFC_BoradDefine"
+                                },
+                                "FieldKeys": {
+                                    "type": "string",
+                                    "description": "需查询的字段key集合"
+                                },
+                                "FilterString": {
+                                    "type": "string",
+                                    "description": "过滤条件"
+                                },
+                                "OrderString": {
+                                    "type": "string",
+                                    "description": "排序字段"
+                                },
+                                "TopRowCount": {
+                                    "type": "boolean",
+                                    "description": "返回总行数"
+                                },
+                                "StartRow": {
+                                    "type": "integer",
+                                    "description": "开始行索引"
+                                },
+                                "Limit": {
+                                    "type": "integer",
+                                    "description": "最大行数"
+                                },
+                                "SubSystemId": {
+                                    "type": "string",
+                                    "description": "表单所在的子系统内码"
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "data"
+                    ]
+                }
+            },
+            "enabled": true
+        }
+    ]
+}

@@ -1,0 +1,923 @@
+{
+    "version": "1.1.5",
+    "globals": {
+        "timeout": 30000,
+        "headers": {
+            "User-Agent": "DefinesysMCP/1.0"
+        }
+    },
+    "tools": [
+        {
+            "name": "eng_bom_view",
+            "title": "物料清单-查看",
+            "description": "物料清单-查看",
+            "method": "POST",
+            "baseUrl": "${KINGDEE_DOMAIN:}",
+            "path": "/K3Cloud/Kingdee.BOS.WebApi.ServicesStub.DynamicFormService.View",
+            "requestBody": {
+                "description": "eng_bom_view",
+                "required": true,
+                "contentType": "application/json",
+                "schema": {
+                    "type": "object",
+                    "properties": {
+                        "formid": {
+                            "type": "string",
+                            "description": "It must be a fixed value",
+                            "const": "ENG_BOM",
+                            "default": "ENG_BOM"
+                        },
+                        "data": {
+                            "type": "object",
+                            "required": [
+                                "CreateOrgId",
+                                "Number",
+                                "Id",
+                                "IsSortBySeq"
+                            ],
+                            "properties": {
+                                "CreateOrgId": {
+                                    "type": "integer",
+                                    "description": "创建者组织内码"
+                                },
+                                "Number": {
+                                    "type": "string",
+                                    "description": "单据编码，字符串类型"
+                                },
+                                "Id": {
+                                    "type": "string",
+                                    "description": "表单内码"
+                                },
+                                "IsSortBySeq": {
+                                    "type": "boolean",
+                                    "description": "单据体是否按序号排序"
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "formid",
+                        "data"
+                    ]
+                }
+            },
+            "enabled": true
+        },
+        {
+            "name": "eng_bom_execute_bill_query",
+            "title": "物料清单-单据查询",
+            "description": "物料清单-单据查询",
+            "method": "POST",
+            "baseUrl": "${KINGDEE_DOMAIN:}",
+            "path": "/K3Cloud/Kingdee.BOS.WebApi.ServicesStub.DynamicFormService.ExecuteBillQuery",
+            "requestBody": {
+                "description": "eng_bom_execute_bill_query",
+                "required": true,
+                "contentType": "application/json",
+                "schema": {
+                    "type": "object",
+                    "properties": {
+                        "data": {
+                            "type": "object",
+                            "required": [
+                                "FormId",
+                                "FieldKeys"
+                            ],
+                            "properties": {
+                                "FormId": {
+                                    "type": "string",
+                                    "description": "It must be a fixed value",
+                                    "const": "ENG_BOM",
+                                    "default": "ENG_BOM"
+                                },
+                                "FieldKeys": {
+                                    "type": "string",
+                                    "description": "需查询的字段key集合"
+                                },
+                                "FilterString": {
+                                    "type": "string",
+                                    "description": "过滤条件"
+                                },
+                                "OrderString": {
+                                    "type": "string",
+                                    "description": "排序字段"
+                                },
+                                "TopRowCount": {
+                                    "type": "boolean",
+                                    "description": "返回总行数"
+                                },
+                                "StartRow": {
+                                    "type": "integer",
+                                    "description": "开始行索引"
+                                },
+                                "Limit": {
+                                    "type": "integer",
+                                    "description": "最大行数"
+                                },
+                                "SubSystemId": {
+                                    "type": "string",
+                                    "description": "表单所在的子系统内码"
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "data"
+                    ]
+                }
+            },
+            "enabled": true
+        },
+        {
+            "name": "eng_ecnorder_view",
+            "title": "工程变更单-查看",
+            "description": "工程变更单-查看",
+            "method": "POST",
+            "baseUrl": "${KINGDEE_DOMAIN:}",
+            "path": "/K3Cloud/Kingdee.BOS.WebApi.ServicesStub.DynamicFormService.View",
+            "requestBody": {
+                "description": "eng_ecnorder_view",
+                "required": true,
+                "contentType": "application/json",
+                "schema": {
+                    "type": "object",
+                    "properties": {
+                        "formid": {
+                            "type": "string",
+                            "description": "It must be a fixed value",
+                            "const": "ENG_ECNOrder",
+                            "default": "ENG_ECNOrder"
+                        },
+                        "data": {
+                            "type": "object",
+                            "required": [
+                                "CreateOrgId",
+                                "Number",
+                                "Id",
+                                "IsSortBySeq"
+                            ],
+                            "properties": {
+                                "CreateOrgId": {
+                                    "type": "integer",
+                                    "description": "创建者组织内码"
+                                },
+                                "Number": {
+                                    "type": "string",
+                                    "description": "单据编码，字符串类型"
+                                },
+                                "Id": {
+                                    "type": "string",
+                                    "description": "表单内码"
+                                },
+                                "IsSortBySeq": {
+                                    "type": "boolean",
+                                    "description": "单据体是否按序号排序"
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "formid",
+                        "data"
+                    ]
+                }
+            },
+            "enabled": true
+        },
+        {
+            "name": "eng_ecnorder_execute_bill_query",
+            "title": "工程变更单-单据查询",
+            "description": "工程变更单-单据查询",
+            "method": "POST",
+            "baseUrl": "${KINGDEE_DOMAIN:}",
+            "path": "/K3Cloud/Kingdee.BOS.WebApi.ServicesStub.DynamicFormService.ExecuteBillQuery",
+            "requestBody": {
+                "description": "eng_ecnorder_execute_bill_query",
+                "required": true,
+                "contentType": "application/json",
+                "schema": {
+                    "type": "object",
+                    "properties": {
+                        "data": {
+                            "type": "object",
+                            "required": [
+                                "FormId",
+                                "FieldKeys"
+                            ],
+                            "properties": {
+                                "FormId": {
+                                    "type": "string",
+                                    "description": "It must be a fixed value",
+                                    "const": "ENG_ECNOrder",
+                                    "default": "ENG_ECNOrder"
+                                },
+                                "FieldKeys": {
+                                    "type": "string",
+                                    "description": "需查询的字段key集合"
+                                },
+                                "FilterString": {
+                                    "type": "string",
+                                    "description": "过滤条件"
+                                },
+                                "OrderString": {
+                                    "type": "string",
+                                    "description": "排序字段"
+                                },
+                                "TopRowCount": {
+                                    "type": "boolean",
+                                    "description": "返回总行数"
+                                },
+                                "StartRow": {
+                                    "type": "integer",
+                                    "description": "开始行索引"
+                                },
+                                "Limit": {
+                                    "type": "integer",
+                                    "description": "最大行数"
+                                },
+                                "SubSystemId": {
+                                    "type": "string",
+                                    "description": "表单所在的子系统内码"
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "data"
+                    ]
+                }
+            },
+            "enabled": true
+        },
+        {
+            "name": "eng_ecrapply_view",
+            "title": "工程变更申请单-查看",
+            "description": "工程变更申请单-查看",
+            "method": "POST",
+            "baseUrl": "${KINGDEE_DOMAIN:}",
+            "path": "/K3Cloud/Kingdee.BOS.WebApi.ServicesStub.DynamicFormService.View",
+            "requestBody": {
+                "description": "eng_ecrapply_view",
+                "required": true,
+                "contentType": "application/json",
+                "schema": {
+                    "type": "object",
+                    "properties": {
+                        "formid": {
+                            "type": "string",
+                            "description": "It must be a fixed value",
+                            "const": "ENG_ECRApply",
+                            "default": "ENG_ECRApply"
+                        },
+                        "data": {
+                            "type": "object",
+                            "required": [
+                                "CreateOrgId",
+                                "Number",
+                                "Id",
+                                "IsSortBySeq"
+                            ],
+                            "properties": {
+                                "CreateOrgId": {
+                                    "type": "integer",
+                                    "description": "创建者组织内码"
+                                },
+                                "Number": {
+                                    "type": "string",
+                                    "description": "单据编码，字符串类型"
+                                },
+                                "Id": {
+                                    "type": "string",
+                                    "description": "表单内码"
+                                },
+                                "IsSortBySeq": {
+                                    "type": "boolean",
+                                    "description": "单据体是否按序号排序"
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "formid",
+                        "data"
+                    ]
+                }
+            },
+            "enabled": true
+        },
+        {
+            "name": "eng_ecrapply_execute_bill_query",
+            "title": "工程变更申请单-单据查询",
+            "description": "工程变更申请单-单据查询",
+            "method": "POST",
+            "baseUrl": "${KINGDEE_DOMAIN:}",
+            "path": "/K3Cloud/Kingdee.BOS.WebApi.ServicesStub.DynamicFormService.ExecuteBillQuery",
+            "requestBody": {
+                "description": "eng_ecrapply_execute_bill_query",
+                "required": true,
+                "contentType": "application/json",
+                "schema": {
+                    "type": "object",
+                    "properties": {
+                        "data": {
+                            "type": "object",
+                            "required": [
+                                "FormId",
+                                "FieldKeys"
+                            ],
+                            "properties": {
+                                "FormId": {
+                                    "type": "string",
+                                    "description": "It must be a fixed value",
+                                    "const": "ENG_ECRApply",
+                                    "default": "ENG_ECRApply"
+                                },
+                                "FieldKeys": {
+                                    "type": "string",
+                                    "description": "需查询的字段key集合"
+                                },
+                                "FilterString": {
+                                    "type": "string",
+                                    "description": "过滤条件"
+                                },
+                                "OrderString": {
+                                    "type": "string",
+                                    "description": "排序字段"
+                                },
+                                "TopRowCount": {
+                                    "type": "boolean",
+                                    "description": "返回总行数"
+                                },
+                                "StartRow": {
+                                    "type": "integer",
+                                    "description": "开始行索引"
+                                },
+                                "Limit": {
+                                    "type": "integer",
+                                    "description": "最大行数"
+                                },
+                                "SubSystemId": {
+                                    "type": "string",
+                                    "description": "表单所在的子系统内码"
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "data"
+                    ]
+                }
+            },
+            "enabled": true
+        },
+        {
+            "name": "eng_equipment_view",
+            "title": "设备-查看",
+            "description": "设备-查看",
+            "method": "POST",
+            "baseUrl": "${KINGDEE_DOMAIN:}",
+            "path": "/K3Cloud/Kingdee.BOS.WebApi.ServicesStub.DynamicFormService.View",
+            "requestBody": {
+                "description": "eng_equipment_view",
+                "required": true,
+                "contentType": "application/json",
+                "schema": {
+                    "type": "object",
+                    "properties": {
+                        "formid": {
+                            "type": "string",
+                            "description": "It must be a fixed value",
+                            "const": "ENG_Equipment",
+                            "default": "ENG_Equipment"
+                        },
+                        "data": {
+                            "type": "object",
+                            "required": [
+                                "CreateOrgId",
+                                "Number",
+                                "Id",
+                                "IsSortBySeq"
+                            ],
+                            "properties": {
+                                "CreateOrgId": {
+                                    "type": "integer",
+                                    "description": "创建者组织内码"
+                                },
+                                "Number": {
+                                    "type": "string",
+                                    "description": "单据编码，字符串类型"
+                                },
+                                "Id": {
+                                    "type": "string",
+                                    "description": "表单内码"
+                                },
+                                "IsSortBySeq": {
+                                    "type": "boolean",
+                                    "description": "单据体是否按序号排序"
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "formid",
+                        "data"
+                    ]
+                }
+            },
+            "enabled": true
+        },
+        {
+            "name": "eng_equipment_execute_bill_query",
+            "title": "设备-单据查询",
+            "description": "设备-单据查询",
+            "method": "POST",
+            "baseUrl": "${KINGDEE_DOMAIN:}",
+            "path": "/K3Cloud/Kingdee.BOS.WebApi.ServicesStub.DynamicFormService.ExecuteBillQuery",
+            "requestBody": {
+                "description": "eng_equipment_execute_bill_query",
+                "required": true,
+                "contentType": "application/json",
+                "schema": {
+                    "type": "object",
+                    "properties": {
+                        "data": {
+                            "type": "object",
+                            "required": [
+                                "FormId",
+                                "FieldKeys"
+                            ],
+                            "properties": {
+                                "FormId": {
+                                    "type": "string",
+                                    "description": "It must be a fixed value",
+                                    "const": "ENG_Equipment",
+                                    "default": "ENG_Equipment"
+                                },
+                                "FieldKeys": {
+                                    "type": "string",
+                                    "description": "需查询的字段key集合"
+                                },
+                                "FilterString": {
+                                    "type": "string",
+                                    "description": "过滤条件"
+                                },
+                                "OrderString": {
+                                    "type": "string",
+                                    "description": "排序字段"
+                                },
+                                "TopRowCount": {
+                                    "type": "boolean",
+                                    "description": "返回总行数"
+                                },
+                                "StartRow": {
+                                    "type": "integer",
+                                    "description": "开始行索引"
+                                },
+                                "Limit": {
+                                    "type": "integer",
+                                    "description": "最大行数"
+                                },
+                                "SubSystemId": {
+                                    "type": "string",
+                                    "description": "表单所在的子系统内码"
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "data"
+                    ]
+                }
+            },
+            "enabled": true
+        },
+        {
+            "name": "eng_mdlcfgbill_execute_bill_query",
+            "title": "模型配置清单-单据查询",
+            "description": "模型配置清单-单据查询",
+            "method": "POST",
+            "baseUrl": "${KINGDEE_DOMAIN:}",
+            "path": "/K3Cloud/Kingdee.BOS.WebApi.ServicesStub.DynamicFormService.ExecuteBillQuery",
+            "requestBody": {
+                "description": "eng_mdlcfgbill_execute_bill_query",
+                "required": true,
+                "contentType": "application/json",
+                "schema": {
+                    "type": "object",
+                    "properties": {
+                        "data": {
+                            "type": "object",
+                            "required": [
+                                "FormId",
+                                "FieldKeys"
+                            ],
+                            "properties": {
+                                "FormId": {
+                                    "type": "string",
+                                    "description": "It must be a fixed value",
+                                    "const": "ENG_MDLCFGBILL",
+                                    "default": "ENG_MDLCFGBILL"
+                                },
+                                "FieldKeys": {
+                                    "type": "string",
+                                    "description": "需查询的字段key集合"
+                                },
+                                "FilterString": {
+                                    "type": "string",
+                                    "description": "过滤条件"
+                                },
+                                "OrderString": {
+                                    "type": "string",
+                                    "description": "排序字段"
+                                },
+                                "TopRowCount": {
+                                    "type": "boolean",
+                                    "description": "返回总行数"
+                                },
+                                "StartRow": {
+                                    "type": "integer",
+                                    "description": "开始行索引"
+                                },
+                                "Limit": {
+                                    "type": "integer",
+                                    "description": "最大行数"
+                                },
+                                "SubSystemId": {
+                                    "type": "string",
+                                    "description": "表单所在的子系统内码"
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "data"
+                    ]
+                }
+            },
+            "enabled": true
+        },
+        {
+            "name": "eng_process_view",
+            "title": "作业-查看",
+            "description": "作业-查看",
+            "method": "POST",
+            "baseUrl": "${KINGDEE_DOMAIN:}",
+            "path": "/K3Cloud/Kingdee.BOS.WebApi.ServicesStub.DynamicFormService.View",
+            "requestBody": {
+                "description": "eng_process_view",
+                "required": true,
+                "contentType": "application/json",
+                "schema": {
+                    "type": "object",
+                    "properties": {
+                        "formid": {
+                            "type": "string",
+                            "description": "It must be a fixed value",
+                            "const": "ENG_Process",
+                            "default": "ENG_Process"
+                        },
+                        "data": {
+                            "type": "object",
+                            "required": [
+                                "CreateOrgId",
+                                "Number",
+                                "Id",
+                                "IsSortBySeq"
+                            ],
+                            "properties": {
+                                "CreateOrgId": {
+                                    "type": "integer",
+                                    "description": "创建者组织内码"
+                                },
+                                "Number": {
+                                    "type": "string",
+                                    "description": "单据编码，字符串类型"
+                                },
+                                "Id": {
+                                    "type": "string",
+                                    "description": "表单内码"
+                                },
+                                "IsSortBySeq": {
+                                    "type": "boolean",
+                                    "description": "单据体是否按序号排序"
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "formid",
+                        "data"
+                    ]
+                }
+            },
+            "enabled": true
+        },
+        {
+            "name": "eng_process_execute_bill_query",
+            "title": "作业-单据查询",
+            "description": "作业-单据查询",
+            "method": "POST",
+            "baseUrl": "${KINGDEE_DOMAIN:}",
+            "path": "/K3Cloud/Kingdee.BOS.WebApi.ServicesStub.DynamicFormService.ExecuteBillQuery",
+            "requestBody": {
+                "description": "eng_process_execute_bill_query",
+                "required": true,
+                "contentType": "application/json",
+                "schema": {
+                    "type": "object",
+                    "properties": {
+                        "data": {
+                            "type": "object",
+                            "required": [
+                                "FormId",
+                                "FieldKeys"
+                            ],
+                            "properties": {
+                                "FormId": {
+                                    "type": "string",
+                                    "description": "It must be a fixed value",
+                                    "const": "ENG_Process",
+                                    "default": "ENG_Process"
+                                },
+                                "FieldKeys": {
+                                    "type": "string",
+                                    "description": "需查询的字段key集合"
+                                },
+                                "FilterString": {
+                                    "type": "string",
+                                    "description": "过滤条件"
+                                },
+                                "OrderString": {
+                                    "type": "string",
+                                    "description": "排序字段"
+                                },
+                                "TopRowCount": {
+                                    "type": "boolean",
+                                    "description": "返回总行数"
+                                },
+                                "StartRow": {
+                                    "type": "integer",
+                                    "description": "开始行索引"
+                                },
+                                "Limit": {
+                                    "type": "integer",
+                                    "description": "最大行数"
+                                },
+                                "SubSystemId": {
+                                    "type": "string",
+                                    "description": "表单所在的子系统内码"
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "data"
+                    ]
+                }
+            },
+            "enabled": true
+        },
+        {
+            "name": "eng_tech_doc_view",
+            "title": "技术文档-查看",
+            "description": "技术文档-查看",
+            "method": "POST",
+            "baseUrl": "${KINGDEE_DOMAIN:}",
+            "path": "/K3Cloud/Kingdee.BOS.WebApi.ServicesStub.DynamicFormService.View",
+            "requestBody": {
+                "description": "eng_tech_doc_view",
+                "required": true,
+                "contentType": "application/json",
+                "schema": {
+                    "type": "object",
+                    "properties": {
+                        "formid": {
+                            "type": "string",
+                            "description": "It must be a fixed value",
+                            "const": "ENG_TechDoc",
+                            "default": "ENG_TechDoc"
+                        },
+                        "data": {
+                            "type": "object",
+                            "required": [
+                                "CreateOrgId",
+                                "Number",
+                                "Id",
+                                "IsSortBySeq"
+                            ],
+                            "properties": {
+                                "CreateOrgId": {
+                                    "type": "integer",
+                                    "description": "创建者组织内码"
+                                },
+                                "Number": {
+                                    "type": "string",
+                                    "description": "单据编码，字符串类型"
+                                },
+                                "Id": {
+                                    "type": "string",
+                                    "description": "表单内码"
+                                },
+                                "IsSortBySeq": {
+                                    "type": "boolean",
+                                    "description": "单据体是否按序号排序"
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "formid",
+                        "data"
+                    ]
+                }
+            },
+            "enabled": true
+        },
+        {
+            "name": "eng_tech_doc_execute_bill_query",
+            "title": "技术文档-单据查询",
+            "description": "技术文档-单据查询",
+            "method": "POST",
+            "baseUrl": "${KINGDEE_DOMAIN:}",
+            "path": "/K3Cloud/Kingdee.BOS.WebApi.ServicesStub.DynamicFormService.ExecuteBillQuery",
+            "requestBody": {
+                "description": "eng_tech_doc_execute_bill_query",
+                "required": true,
+                "contentType": "application/json",
+                "schema": {
+                    "type": "object",
+                    "properties": {
+                        "data": {
+                            "type": "object",
+                            "required": [
+                                "FormId",
+                                "FieldKeys"
+                            ],
+                            "properties": {
+                                "FormId": {
+                                    "type": "string",
+                                    "description": "It must be a fixed value",
+                                    "const": "ENG_TechDoc",
+                                    "default": "ENG_TechDoc"
+                                },
+                                "FieldKeys": {
+                                    "type": "string",
+                                    "description": "需查询的字段key集合"
+                                },
+                                "FilterString": {
+                                    "type": "string",
+                                    "description": "过滤条件"
+                                },
+                                "OrderString": {
+                                    "type": "string",
+                                    "description": "排序字段"
+                                },
+                                "TopRowCount": {
+                                    "type": "boolean",
+                                    "description": "返回总行数"
+                                },
+                                "StartRow": {
+                                    "type": "integer",
+                                    "description": "开始行索引"
+                                },
+                                "Limit": {
+                                    "type": "integer",
+                                    "description": "最大行数"
+                                },
+                                "SubSystemId": {
+                                    "type": "string",
+                                    "description": "表单所在的子系统内码"
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "data"
+                    ]
+                }
+            },
+            "enabled": true
+        },
+        {
+            "name": "eng_base_activity_view",
+            "title": "基本活动-查看",
+            "description": "基本活动-查看",
+            "method": "POST",
+            "baseUrl": "${KINGDEE_DOMAIN:}",
+            "path": "/K3Cloud/Kingdee.BOS.WebApi.ServicesStub.DynamicFormService.View",
+            "requestBody": {
+                "description": "eng_base_activity_view",
+                "required": true,
+                "contentType": "application/json",
+                "schema": {
+                    "type": "object",
+                    "properties": {
+                        "formid": {
+                            "type": "string",
+                            "description": "It must be a fixed value",
+                            "const": "ENG_BaseActivity",
+                            "default": "ENG_BaseActivity"
+                        },
+                        "data": {
+                            "type": "object",
+                            "required": [
+                                "CreateOrgId",
+                                "Number",
+                                "Id",
+                                "IsSortBySeq"
+                            ],
+                            "properties": {
+                                "CreateOrgId": {
+                                    "type": "integer",
+                                    "description": "创建者组织内码"
+                                },
+                                "Number": {
+                                    "type": "string",
+                                    "description": "单据编码，字符串类型"
+                                },
+                                "Id": {
+                                    "type": "string",
+                                    "description": "表单内码"
+                                },
+                                "IsSortBySeq": {
+                                    "type": "boolean",
+                                    "description": "单据体是否按序号排序"
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "formid",
+                        "data"
+                    ]
+                }
+            },
+            "enabled": true
+        },
+        {
+            "name": "eng_base_activity_execute_bill_query",
+            "title": "基本活动-单据查询",
+            "description": "基本活动-单据查询",
+            "method": "POST",
+            "baseUrl": "${KINGDEE_DOMAIN:}",
+            "path": "/K3Cloud/Kingdee.BOS.WebApi.ServicesStub.DynamicFormService.ExecuteBillQuery",
+            "requestBody": {
+                "description": "eng_base_activity_execute_bill_query",
+                "required": true,
+                "contentType": "application/json",
+                "schema": {
+                    "type": "object",
+                    "properties": {
+                        "data": {
+                            "type": "object",
+                            "required": [
+                                "FormId",
+                                "FieldKeys"
+                            ],
+                            "properties": {
+                                "FormId": {
+                                    "type": "string",
+                                    "description": "It must be a fixed value",
+                                    "const": "ENG_BaseActivity",
+                                    "default": "ENG_BaseActivity"
+                                },
+                                "FieldKeys": {
+                                    "type": "string",
+                                    "description": "需查询的字段key集合"
+                                },
+                                "FilterString": {
+                                    "type": "string",
+                                    "description": "过滤条件"
+                                },
+                                "OrderString": {
+                                    "type": "string",
+                                    "description": "排序字段"
+                                },
+                                "TopRowCount": {
+                                    "type": "boolean",
+                                    "description": "返回总行数"
+                                },
+                                "StartRow": {
+                                    "type": "integer",
+                                    "description": "开始行索引"
+                                },
+                                "Limit": {
+                                    "type": "integer",
+                                    "description": "最大行数"
+                                },
+                                "SubSystemId": {
+                                    "type": "string",
+                                    "description": "表单所在的子系统内码"
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "data"
+                    ]
+                }
+            },
+            "enabled": true
+        }
+    ]
+}

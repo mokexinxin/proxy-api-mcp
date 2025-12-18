@@ -1,0 +1,54 @@
+{
+  "name": "definesys-mcp",
+  "version": "1.0.0",
+  "description": "A flexible MCP (Model Context Protocol) framework for quickly converting APIs to MCP tools",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "definesys-mcp": "dist/server.js"
+  },
+  "scripts": {
+    "build": "npm run clean && tsc && npm run copy:json",
+    "copy:json": "mkdir -p dist/src/tools/api/json/kingdee && cp -r src/tools/api/json/kingdee/*.json dist/src/tools/api/json/kingdee/",
+    "dev": "tsx src/server.ts",
+    "start": "node dist/src/server.js",
+    "test": "jest",
+    "lint": "eslint src --ext .ts",
+    "format": "prettier --write \"src/**/*.ts\"",
+    "clean": "rm -rf dist"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "llm",
+    "ai",
+    "tools",
+    "framework"
+  ],
+  "author": "HarryMa",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.4",
+    "axios": "^1.13.2",
+    "crypto": "^1.0.1",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.1",
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.10.2",
+    "@typescript-eslint/eslint-plugin": "^8.18.2",
+    "@typescript-eslint/parser": "^8.18.2",
+    "eslint": "^9.17.0",
+    "prettier": "^3.4.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "typescript-eslint": "^8.49.0"
+  }
+}

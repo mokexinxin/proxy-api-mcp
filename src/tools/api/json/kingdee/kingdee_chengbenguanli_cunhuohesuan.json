@@ -1,0 +1,1858 @@
+{
+  "version": "1.1.5",
+  "globals": {
+    "timeout": 30000,
+    "headers": {
+      "User-Agent": "DefinesysMCP/1.0"
+    }
+  },
+  "tools": [
+    {
+      "name": "hs_acctgrange_view",
+      "title": "核算范围设置-查看",
+      "description": "核算范围设置-查看",
+      "method": "POST",
+      "baseUrl": "${KINGDEE_DOMAIN:}",
+      "path": "/K3Cloud/Kingdee.BOS.WebApi.ServicesStub.DynamicFormService.View",
+      "requestBody": {
+        "description": "hs_acctgrange_view",
+        "required": true,
+        "contentType": "application/json",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "formid": {
+              "type": "string",
+              "description": "It must be a fixed value",
+              "const": "HS_ACCTGRANGE",
+              "default": "HS_ACCTGRANGE"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "CreateOrgId",
+                "Number",
+                "Id",
+                "IsSortBySeq"
+              ],
+              "properties": {
+                "CreateOrgId": {
+                  "type": "integer",
+                  "description": "创建者组织内码",
+                  "default": 0
+                },
+                "Number": {
+                  "type": "string",
+                  "description": "单据编码，字符串类型"
+                },
+                "Id": {
+                  "type": "string",
+                  "description": "表单内码"
+                },
+                "IsSortBySeq": {
+                  "type": "boolean",
+                  "description": "单据体是否按序号排序",
+                  "default": false
+                }
+              }
+            }
+          },
+          "required": [
+            "formid",
+            "data"
+          ]
+        }
+      },
+      "enabled": true
+    },
+    {
+      "name": "hs_adjustment_bill_view",
+      "title": "成本调整单-查看",
+      "description": "成本调整单-查看",
+      "method": "POST",
+      "baseUrl": "${KINGDEE_DOMAIN:}",
+      "path": "/K3Cloud/Kingdee.BOS.WebApi.ServicesStub.DynamicFormService.View",
+      "requestBody": {
+        "description": "hs_adjustment_bill_view",
+        "required": true,
+        "contentType": "application/json",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "formid": {
+              "type": "string",
+              "description": "It must be a fixed value",
+              "const": "HS_AdjustmentBill",
+              "default": "HS_AdjustmentBill"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "CreateOrgId",
+                "Number",
+                "Id",
+                "IsSortBySeq"
+              ],
+              "properties": {
+                "CreateOrgId": {
+                  "type": "integer",
+                  "description": "创建者组织内码",
+                  "default": 0
+                },
+                "Number": {
+                  "type": "string",
+                  "description": "单据编码，字符串类型"
+                },
+                "Id": {
+                  "type": "string",
+                  "description": "表单内码"
+                },
+                "IsSortBySeq": {
+                  "type": "boolean",
+                  "description": "单据体是否按序号排序",
+                  "default": false
+                }
+              }
+            }
+          },
+          "required": [
+            "formid",
+            "data"
+          ]
+        }
+      },
+      "enabled": true
+    },
+    {
+      "name": "hs_batchestimate_view",
+      "title": "零成本批量维护-查看",
+      "description": "零成本批量维护-查看",
+      "method": "POST",
+      "baseUrl": "${KINGDEE_DOMAIN:}",
+      "path": "/K3Cloud/Kingdee.BOS.WebApi.ServicesStub.DynamicFormService.View",
+      "requestBody": {
+        "description": "hs_batchestimate_view",
+        "required": true,
+        "contentType": "application/json",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "formid": {
+              "type": "string",
+              "description": "It must be a fixed value",
+              "const": "HS_BATCHESTIMATE",
+              "default": "HS_BATCHESTIMATE"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "CreateOrgId",
+                "Number",
+                "Id",
+                "IsSortBySeq"
+              ],
+              "properties": {
+                "CreateOrgId": {
+                  "type": "integer",
+                  "description": "创建者组织内码",
+                  "default": 0
+                },
+                "Number": {
+                  "type": "string",
+                  "description": "单据编码，字符串类型"
+                },
+                "Id": {
+                  "type": "string",
+                  "description": "表单内码"
+                },
+                "IsSortBySeq": {
+                  "type": "boolean",
+                  "description": "单据体是否按序号排序",
+                  "default": false
+                }
+              }
+            }
+          },
+          "required": [
+            "formid",
+            "data"
+          ]
+        }
+      },
+      "enabled": true
+    },
+    {
+      "name": "hs_contract_comp_allocation_result_view",
+      "title": "合同履约成本分配结果-查看",
+      "description": "合同履约成本分配结果-查看",
+      "method": "POST",
+      "baseUrl": "${KINGDEE_DOMAIN:}",
+      "path": "/K3Cloud/Kingdee.BOS.WebApi.ServicesStub.DynamicFormService.View",
+      "requestBody": {
+        "description": "hs_contract_comp_allocation_result_view",
+        "required": true,
+        "contentType": "application/json",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "formid": {
+              "type": "string",
+              "description": "It must be a fixed value",
+              "const": "HS_ContractCompAllocationResult",
+              "default": "HS_ContractCompAllocationResult"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "CreateOrgId",
+                "Number",
+                "Id",
+                "IsSortBySeq"
+              ],
+              "properties": {
+                "CreateOrgId": {
+                  "type": "integer",
+                  "description": "创建者组织内码",
+                  "default": 0
+                },
+                "Number": {
+                  "type": "string",
+                  "description": "单据编码，字符串类型"
+                },
+                "Id": {
+                  "type": "string",
+                  "description": "表单内码"
+                },
+                "IsSortBySeq": {
+                  "type": "boolean",
+                  "description": "单据体是否按序号排序",
+                  "default": false
+                }
+              }
+            }
+          },
+          "required": [
+            "formid",
+            "data"
+          ]
+        }
+      },
+      "enabled": true
+    },
+    {
+      "name": "hs_hsbill_cost_analysis_get_sys_repor_data",
+      "title": "核算单据成本对比分析表-查询报表数据",
+      "description": "核算单据成本对比分析表-查询报表数据",
+      "method": "POST",
+      "baseUrl": "${KINGDEE_DOMAIN:}",
+      "path": "/K3Cloud/Kingdee.BOS.WebApi.ServicesStub.DynamicFormService.GetSysReportData",
+      "requestBody": {
+        "description": "hs_hsbill_cost_analysis_get_sys_repor_data",
+        "required": true,
+        "contentType": "application/json",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "formid": {
+              "type": "string",
+              "description": "It must be a fixed value",
+              "const": "HS_HSBillCostAnalysis",
+              "default": "HS_HSBillCostAnalysis"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "FieldKeys",
+                "Model"
+              ],
+              "properties": {
+                "FieldKeys": {
+                  "type": "string",
+                  "description": "需查询的字段key集合"
+                },
+                "SchemeId": {
+                  "type": "string",
+                  "description": "过滤方案内码"
+                },
+                "StartRow": {
+                  "type": "integer",
+                  "description": "开始行索引",
+                  "default": 0
+                },
+                "Limit": {
+                  "type": "integer",
+                  "description": "最大行数",
+                  "default": 2000
+                },
+                "IsVerifyBaseDataField": {
+                  "type": "boolean",
+                  "description": "是否验证所有的基础资料有效性",
+                  "default": true
+                },
+                "Model": {
+                  "type": "object",
+                  "required": [
+                    "FCurrency",
+                    "FDeadLine",
+                    "FACCTBOOKID",
+                    "FMatchType",
+                    "FMUTILACCTBOOKID"
+                  ],
+                  "description": "表单数据包",
+                  "default": {},
+                  "properties": {
+                    "FCurrency": {
+                      "type": "string",
+                      "description": "过滤方案内码"
+                    },
+                    "FBalance": {
+                      "type": "string",
+                      "description": "币别"
+                    },
+                    "FShowForbidenAcct": {
+                      "type": "boolean",
+                      "description": "显示禁用科目",
+                      "default": false
+                    },
+                    "FShowNopostedVch": {
+                      "type": "boolean",
+                      "description": "包括未过账凭证",
+                      "default": false
+                    },
+                    "FFlexGroup": {
+                      "type": "string",
+                      "description": "过滤方案内码"
+                    },
+                    "FDeadLine": {
+                      "type": "string",
+                      "description": "截止日期",
+                      "default": "1900-01-01"
+                    },
+                    "FFlex": {
+                      "type": "string",
+                      "description": "核算维度"
+                    },
+                    "FFlexNumberFrom": {
+                      "type": "string",
+                      "description": "核算维度编码"
+                    },
+                    "FShowFullName": {
+                      "type": "boolean",
+                      "description": "显示科目全名",
+                      "default": false
+                    },
+                    "FUseFlexGroup": {
+                      "type": "boolean",
+                      "description": "使用核算维度组合查询",
+                      "default": false
+                    },
+                    "FFlexNumberTo": {
+                      "type": "string",
+                      "description": "至"
+                    },
+                    "FMultiAcctMerge": {
+                      "type": "boolean",
+                      "description": "多科目合并显示",
+                      "default": false
+                    },
+                    "FFlexGRPSerialized": {
+                      "type": "string",
+                      "description": "序列化后的核算维度组合"
+                    },
+                    "FFlexRadioGroup": {
+                      "type": "string",
+                      "description": "单选按钮组"
+                    },
+                    "FFlexContinuous": {
+                      "type": "string",
+                      "description": "连续核算维度范围查询"
+                    },
+                    "FFlexUncontinuous": {
+                      "type": "string",
+                      "description": "非连续核算维度范围查询"
+                    },
+                    "FFlexNumber": {
+                      "type": "string",
+                      "description": "核算维度编码"
+                    },
+                    "FShowAgingGrpPercent": {
+                      "type": "boolean",
+                      "description": "显示账龄分组的占比",
+                      "default": false
+                    },
+                    "FShowVoucher": {
+                      "type": "boolean",
+                      "description": "按凭证显示",
+                      "default": false
+                    },
+                    "FShowFlexTotal": {
+                      "type": "boolean",
+                      "description": "显示核算维度小计",
+                      "default": false
+                    },
+                    "FShowAcctTotal": {
+                      "type": "boolean",
+                      "description": "显示科目小计",
+                      "default": false
+                    },
+                    "FACCTBOOKID": {
+                      "type": "object",
+                      "required": [],
+                      "properties": {
+                        "FNUMBER": {
+                          "type": "string",
+                          "description": ""
+                        }
+                      }
+                    },
+                    "FMatchType": {
+                      "type": "string",
+                      "description": "匹配方式"
+                    },
+                    "FNegativeMatch": {
+                      "type": "boolean",
+                      "description": "负数发生额不优先匹配",
+                      "default": false
+                    },
+                    "FSameAmountMatch": {
+                      "type": "boolean",
+                      "description": "相同金额优先匹配",
+                      "default": false
+                    },
+                    "FEXCLUDEADJUSTVCH": {
+                      "type": "boolean",
+                      "description": "不包含调整期凭证",
+                      "default": false
+                    },
+                    "FUseAnyFlex": {
+                      "type": "boolean",
+                      "description": "显示包含维度组合中任一维度的科目",
+                      "default": false
+                    },
+                    "FMUTILACCTBOOKID": {
+                      "type": "array",
+                      "description": "账簿",
+                      "required": [],
+                      "default": []
+                    },
+                    "FAgingGroupEntity": {
+                      "type": "array",
+                      "required": [],
+                      "default": []
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "required": [
+            "formid",
+            "data"
+          ]
+        }
+      },
+      "enabled": true
+    },
+    {
+      "name": "hs_hsbill_list_get_sys_repor_data",
+      "title": "核算单据查询-查询报表数据",
+      "description": "核算单据查询-查询报表数据",
+      "method": "POST",
+      "baseUrl": "${KINGDEE_DOMAIN:}",
+      "path": "/K3Cloud/Kingdee.BOS.WebApi.ServicesStub.DynamicFormService.GetSysReportData",
+      "requestBody": {
+        "description": "hs_hsbill_list_get_sys_repor_data",
+        "required": true,
+        "contentType": "application/json",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "formid": {
+              "type": "string",
+              "description": "It must be a fixed value",
+              "const": "HS_HSBillList",
+              "default": "HS_HSBillList"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "FieldKeys",
+                "Model"
+              ],
+              "properties": {
+                "FieldKeys": {
+                  "type": "string",
+                  "description": "需查询的字段key集合"
+                },
+                "SchemeId": {
+                  "type": "string",
+                  "description": "过滤方案内码"
+                },
+                "StartRow": {
+                  "type": "integer",
+                  "description": "开始行索引",
+                  "default": 0
+                },
+                "Limit": {
+                  "type": "integer",
+                  "description": "最大行数",
+                  "default": 2000
+                },
+                "IsVerifyBaseDataField": {
+                  "type": "boolean",
+                  "description": "是否验证所有的基础资料有效性",
+                  "default": true
+                },
+                "Model": {
+                  "type": "object",
+                  "required": [
+                    "FCurrency",
+                    "FDeadLine",
+                    "FACCTBOOKID",
+                    "FMatchType",
+                    "FMUTILACCTBOOKID"
+                  ],
+                  "description": "表单数据包",
+                  "default": {},
+                  "properties": {
+                    "FCurrency": {
+                      "type": "string",
+                      "description": "过滤方案内码"
+                    },
+                    "FBalance": {
+                      "type": "string",
+                      "description": "币别"
+                    },
+                    "FShowForbidenAcct": {
+                      "type": "boolean",
+                      "description": "显示禁用科目",
+                      "default": false
+                    },
+                    "FShowNopostedVch": {
+                      "type": "boolean",
+                      "description": "包括未过账凭证",
+                      "default": false
+                    },
+                    "FFlexGroup": {
+                      "type": "string",
+                      "description": "过滤方案内码"
+                    },
+                    "FDeadLine": {
+                      "type": "string",
+                      "description": "截止日期",
+                      "default": "1900-01-01"
+                    },
+                    "FFlex": {
+                      "type": "string",
+                      "description": "核算维度"
+                    },
+                    "FFlexNumberFrom": {
+                      "type": "string",
+                      "description": "核算维度编码"
+                    },
+                    "FShowFullName": {
+                      "type": "boolean",
+                      "description": "显示科目全名",
+                      "default": false
+                    },
+                    "FUseFlexGroup": {
+                      "type": "boolean",
+                      "description": "使用核算维度组合查询",
+                      "default": false
+                    },
+                    "FFlexNumberTo": {
+                      "type": "string",
+                      "description": "至"
+                    },
+                    "FMultiAcctMerge": {
+                      "type": "boolean",
+                      "description": "多科目合并显示",
+                      "default": false
+                    },
+                    "FFlexGRPSerialized": {
+                      "type": "string",
+                      "description": "序列化后的核算维度组合"
+                    },
+                    "FFlexRadioGroup": {
+                      "type": "string",
+                      "description": "单选按钮组"
+                    },
+                    "FFlexContinuous": {
+                      "type": "string",
+                      "description": "连续核算维度范围查询"
+                    },
+                    "FFlexUncontinuous": {
+                      "type": "string",
+                      "description": "非连续核算维度范围查询"
+                    },
+                    "FFlexNumber": {
+                      "type": "string",
+                      "description": "核算维度编码"
+                    },
+                    "FShowAgingGrpPercent": {
+                      "type": "boolean",
+                      "description": "显示账龄分组的占比",
+                      "default": false
+                    },
+                    "FShowVoucher": {
+                      "type": "boolean",
+                      "description": "按凭证显示",
+                      "default": false
+                    },
+                    "FShowFlexTotal": {
+                      "type": "boolean",
+                      "description": "显示核算维度小计",
+                      "default": false
+                    },
+                    "FShowAcctTotal": {
+                      "type": "boolean",
+                      "description": "显示科目小计",
+                      "default": false
+                    },
+                    "FACCTBOOKID": {
+                      "type": "object",
+                      "required": [],
+                      "properties": {
+                        "FNUMBER": {
+                          "type": "string",
+                          "description": ""
+                        }
+                      }
+                    },
+                    "FMatchType": {
+                      "type": "string",
+                      "description": "匹配方式"
+                    },
+                    "FNegativeMatch": {
+                      "type": "boolean",
+                      "description": "负数发生额不优先匹配",
+                      "default": false
+                    },
+                    "FSameAmountMatch": {
+                      "type": "boolean",
+                      "description": "相同金额优先匹配",
+                      "default": false
+                    },
+                    "FEXCLUDEADJUSTVCH": {
+                      "type": "boolean",
+                      "description": "不包含调整期凭证",
+                      "default": false
+                    },
+                    "FUseAnyFlex": {
+                      "type": "boolean",
+                      "description": "显示包含维度组合中任一维度的科目",
+                      "default": false
+                    },
+                    "FMUTILACCTBOOKID": {
+                      "type": "array",
+                      "description": "账簿",
+                      "required": [],
+                      "default": []
+                    },
+                    "FAgingGroupEntity": {
+                      "type": "array",
+                      "required": [],
+                      "default": []
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "required": [
+            "formid",
+            "data"
+          ]
+        }
+      },
+      "enabled": true
+    },
+    {},
+    {
+      "name": "hs_material_cost_library_get_sys_repor_data",
+      "title": "物料成本库-查询报表数据",
+      "description": "物料成本库-查询报表数据",
+      "method": "POST",
+      "baseUrl": "${KINGDEE_DOMAIN:}",
+      "path": "/K3Cloud/Kingdee.BOS.WebApi.ServicesStub.DynamicFormService.GetSysReportData",
+      "requestBody": {
+        "description": "hs_material_cost_library_get_sys_repor_data",
+        "required": true,
+        "contentType": "application/json",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "formid": {
+              "type": "string",
+              "description": "It must be a fixed value",
+              "const": "HS_MaterialCostLibrary",
+              "default": "HS_MaterialCostLibrary"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "FieldKeys",
+                "Model"
+              ],
+              "properties": {
+                "FieldKeys": {
+                  "type": "string",
+                  "description": "需查询的字段key集合"
+                },
+                "SchemeId": {
+                  "type": "string",
+                  "description": "过滤方案内码"
+                },
+                "StartRow": {
+                  "type": "integer",
+                  "description": "开始行索引",
+                  "default": 0
+                },
+                "Limit": {
+                  "type": "integer",
+                  "description": "最大行数",
+                  "default": 2000
+                },
+                "IsVerifyBaseDataField": {
+                  "type": "boolean",
+                  "description": "是否验证所有的基础资料有效性",
+                  "default": true
+                },
+                "Model": {
+                  "type": "object",
+                  "required": [
+                    "FCurrency",
+                    "FDeadLine",
+                    "FACCTBOOKID",
+                    "FMatchType",
+                    "FMUTILACCTBOOKID"
+                  ],
+                  "description": "表单数据包",
+                  "default": {},
+                  "properties": {
+                    "FCurrency": {
+                      "type": "string",
+                      "description": "过滤方案内码"
+                    },
+                    "FBalance": {
+                      "type": "string",
+                      "description": "币别"
+                    },
+                    "FShowForbidenAcct": {
+                      "type": "boolean",
+                      "description": "显示禁用科目",
+                      "default": false
+                    },
+                    "FShowNopostedVch": {
+                      "type": "boolean",
+                      "description": "包括未过账凭证",
+                      "default": false
+                    },
+                    "FFlexGroup": {
+                      "type": "string",
+                      "description": "过滤方案内码"
+                    },
+                    "FDeadLine": {
+                      "type": "string",
+                      "description": "截止日期",
+                      "default": "1900-01-01"
+                    },
+                    "FFlex": {
+                      "type": "string",
+                      "description": "核算维度"
+                    },
+                    "FFlexNumberFrom": {
+                      "type": "string",
+                      "description": "核算维度编码"
+                    },
+                    "FShowFullName": {
+                      "type": "boolean",
+                      "description": "显示科目全名",
+                      "default": false
+                    },
+                    "FUseFlexGroup": {
+                      "type": "boolean",
+                      "description": "使用核算维度组合查询",
+                      "default": false
+                    },
+                    "FFlexNumberTo": {
+                      "type": "string",
+                      "description": "至"
+                    },
+                    "FMultiAcctMerge": {
+                      "type": "boolean",
+                      "description": "多科目合并显示",
+                      "default": false
+                    },
+                    "FFlexGRPSerialized": {
+                      "type": "string",
+                      "description": "序列化后的核算维度组合"
+                    },
+                    "FFlexRadioGroup": {
+                      "type": "string",
+                      "description": "单选按钮组"
+                    },
+                    "FFlexContinuous": {
+                      "type": "string",
+                      "description": "连续核算维度范围查询"
+                    },
+                    "FFlexUncontinuous": {
+                      "type": "string",
+                      "description": "非连续核算维度范围查询"
+                    },
+                    "FFlexNumber": {
+                      "type": "string",
+                      "description": "核算维度编码"
+                    },
+                    "FShowAgingGrpPercent": {
+                      "type": "boolean",
+                      "description": "显示账龄分组的占比",
+                      "default": false
+                    },
+                    "FShowVoucher": {
+                      "type": "boolean",
+                      "description": "按凭证显示",
+                      "default": false
+                    },
+                    "FShowFlexTotal": {
+                      "type": "boolean",
+                      "description": "显示核算维度小计",
+                      "default": false
+                    },
+                    "FShowAcctTotal": {
+                      "type": "boolean",
+                      "description": "显示科目小计",
+                      "default": false
+                    },
+                    "FACCTBOOKID": {
+                      "type": "object",
+                      "required": [],
+                      "properties": {
+                        "FNUMBER": {
+                          "type": "string",
+                          "description": ""
+                        }
+                      }
+                    },
+                    "FMatchType": {
+                      "type": "string",
+                      "description": "匹配方式"
+                    },
+                    "FNegativeMatch": {
+                      "type": "boolean",
+                      "description": "负数发生额不优先匹配",
+                      "default": false
+                    },
+                    "FSameAmountMatch": {
+                      "type": "boolean",
+                      "description": "相同金额优先匹配",
+                      "default": false
+                    },
+                    "FEXCLUDEADJUSTVCH": {
+                      "type": "boolean",
+                      "description": "不包含调整期凭证",
+                      "default": false
+                    },
+                    "FUseAnyFlex": {
+                      "type": "boolean",
+                      "description": "显示包含维度组合中任一维度的科目",
+                      "default": false
+                    },
+                    "FMUTILACCTBOOKID": {
+                      "type": "array",
+                      "description": "账簿",
+                      "required": [],
+                      "default": []
+                    },
+                    "FAgingGroupEntity": {
+                      "type": "array",
+                      "required": [],
+                      "default": []
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "required": [
+            "formid",
+            "data"
+          ]
+        }
+      },
+      "enabled": true
+    },
+    {
+      "name": "hs_purchase_get_sys_repor_data",
+      "title": "采购明细表-查询报表数据",
+      "description": "采购明细表-查询报表数据",
+      "method": "POST",
+      "baseUrl": "${KINGDEE_DOMAIN:}",
+      "path": "/K3Cloud/Kingdee.BOS.WebApi.ServicesStub.DynamicFormService.GetSysReportData",
+      "requestBody": {
+        "description": "hs_purchase_get_sys_repor_data",
+        "required": true,
+        "contentType": "application/json",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "formid": {
+              "type": "string",
+              "description": "It must be a fixed value",
+              "const": "HS_PURCHASE",
+              "default": "HS_PURCHASE"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "FieldKeys",
+                "Model"
+              ],
+              "properties": {
+                "FieldKeys": {
+                  "type": "string",
+                  "description": "需查询的字段key集合"
+                },
+                "SchemeId": {
+                  "type": "string",
+                  "description": "过滤方案内码"
+                },
+                "StartRow": {
+                  "type": "integer",
+                  "description": "开始行索引",
+                  "default": 0
+                },
+                "Limit": {
+                  "type": "integer",
+                  "description": "最大行数",
+                  "default": 2000
+                },
+                "IsVerifyBaseDataField": {
+                  "type": "boolean",
+                  "description": "是否验证所有的基础资料有效性",
+                  "default": true
+                },
+                "Model": {
+                  "type": "object",
+                  "required": [
+                    "FCurrency",
+                    "FDeadLine",
+                    "FACCTBOOKID",
+                    "FMatchType",
+                    "FMUTILACCTBOOKID"
+                  ],
+                  "description": "表单数据包",
+                  "default": {},
+                  "properties": {
+                    "FCurrency": {
+                      "type": "string",
+                      "description": "过滤方案内码"
+                    },
+                    "FBalance": {
+                      "type": "string",
+                      "description": "币别"
+                    },
+                    "FShowForbidenAcct": {
+                      "type": "boolean",
+                      "description": "显示禁用科目",
+                      "default": false
+                    },
+                    "FShowNopostedVch": {
+                      "type": "boolean",
+                      "description": "包括未过账凭证",
+                      "default": false
+                    },
+                    "FFlexGroup": {
+                      "type": "string",
+                      "description": "过滤方案内码"
+                    },
+                    "FDeadLine": {
+                      "type": "string",
+                      "description": "截止日期",
+                      "default": "1900-01-01"
+                    },
+                    "FFlex": {
+                      "type": "string",
+                      "description": "核算维度"
+                    },
+                    "FFlexNumberFrom": {
+                      "type": "string",
+                      "description": "核算维度编码"
+                    },
+                    "FShowFullName": {
+                      "type": "boolean",
+                      "description": "显示科目全名",
+                      "default": false
+                    },
+                    "FUseFlexGroup": {
+                      "type": "boolean",
+                      "description": "使用核算维度组合查询",
+                      "default": false
+                    },
+                    "FFlexNumberTo": {
+                      "type": "string",
+                      "description": "至"
+                    },
+                    "FMultiAcctMerge": {
+                      "type": "boolean",
+                      "description": "多科目合并显示",
+                      "default": false
+                    },
+                    "FFlexGRPSerialized": {
+                      "type": "string",
+                      "description": "序列化后的核算维度组合"
+                    },
+                    "FFlexRadioGroup": {
+                      "type": "string",
+                      "description": "单选按钮组"
+                    },
+                    "FFlexContinuous": {
+                      "type": "string",
+                      "description": "连续核算维度范围查询"
+                    },
+                    "FFlexUncontinuous": {
+                      "type": "string",
+                      "description": "非连续核算维度范围查询"
+                    },
+                    "FFlexNumber": {
+                      "type": "string",
+                      "description": "核算维度编码"
+                    },
+                    "FShowAgingGrpPercent": {
+                      "type": "boolean",
+                      "description": "显示账龄分组的占比",
+                      "default": false
+                    },
+                    "FShowVoucher": {
+                      "type": "boolean",
+                      "description": "按凭证显示",
+                      "default": false
+                    },
+                    "FShowFlexTotal": {
+                      "type": "boolean",
+                      "description": "显示核算维度小计",
+                      "default": false
+                    },
+                    "FShowAcctTotal": {
+                      "type": "boolean",
+                      "description": "显示科目小计",
+                      "default": false
+                    },
+                    "FACCTBOOKID": {
+                      "type": "object",
+                      "required": [],
+                      "properties": {
+                        "FNUMBER": {
+                          "type": "string",
+                          "description": ""
+                        }
+                      }
+                    },
+                    "FMatchType": {
+                      "type": "string",
+                      "description": "匹配方式"
+                    },
+                    "FNegativeMatch": {
+                      "type": "boolean",
+                      "description": "负数发生额不优先匹配",
+                      "default": false
+                    },
+                    "FSameAmountMatch": {
+                      "type": "boolean",
+                      "description": "相同金额优先匹配",
+                      "default": false
+                    },
+                    "FEXCLUDEADJUSTVCH": {
+                      "type": "boolean",
+                      "description": "不包含调整期凭证",
+                      "default": false
+                    },
+                    "FUseAnyFlex": {
+                      "type": "boolean",
+                      "description": "显示包含维度组合中任一维度的科目",
+                      "default": false
+                    },
+                    "FMUTILACCTBOOKID": {
+                      "type": "array",
+                      "description": "账簿",
+                      "required": [],
+                      "default": []
+                    },
+                    "FAgingGroupEntity": {
+                      "type": "array",
+                      "required": [],
+                      "default": []
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "required": [
+            "formid",
+            "data"
+          ]
+        }
+      },
+      "enabled": true
+    },
+    {
+      "name": "hs_saleslist_get_sys_repor_data",
+      "title": "销售明细表-查询报表数据",
+      "description": "销售明细表-查询报表数据",
+      "method": "POST",
+      "baseUrl": "${KINGDEE_DOMAIN:}",
+      "path": "/K3Cloud/Kingdee.BOS.WebApi.ServicesStub.DynamicFormService.GetSysReportData",
+      "requestBody": {
+        "description": "hs_saleslist_get_sys_repor_data",
+        "required": true,
+        "contentType": "application/json",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "formid": {
+              "type": "string",
+              "description": "It must be a fixed value",
+              "const": "HS_SALESLIST",
+              "default": "HS_SALESLIST"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "FieldKeys",
+                "Model"
+              ],
+              "properties": {
+                "FieldKeys": {
+                  "type": "string",
+                  "description": "需查询的字段key集合"
+                },
+                "SchemeId": {
+                  "type": "string",
+                  "description": "过滤方案内码"
+                },
+                "StartRow": {
+                  "type": "integer",
+                  "description": "开始行索引",
+                  "default": 0
+                },
+                "Limit": {
+                  "type": "integer",
+                  "description": "最大行数",
+                  "default": 2000
+                },
+                "IsVerifyBaseDataField": {
+                  "type": "boolean",
+                  "description": "是否验证所有的基础资料有效性",
+                  "default": true
+                },
+                "Model": {
+                  "type": "object",
+                  "required": [
+                    "FCurrency",
+                    "FDeadLine",
+                    "FACCTBOOKID",
+                    "FMatchType",
+                    "FMUTILACCTBOOKID"
+                  ],
+                  "description": "表单数据包",
+                  "default": {},
+                  "properties": {
+                    "FCurrency": {
+                      "type": "string",
+                      "description": "过滤方案内码"
+                    },
+                    "FBalance": {
+                      "type": "string",
+                      "description": "币别"
+                    },
+                    "FShowForbidenAcct": {
+                      "type": "boolean",
+                      "description": "显示禁用科目",
+                      "default": false
+                    },
+                    "FShowNopostedVch": {
+                      "type": "boolean",
+                      "description": "包括未过账凭证",
+                      "default": false
+                    },
+                    "FFlexGroup": {
+                      "type": "string",
+                      "description": "过滤方案内码"
+                    },
+                    "FDeadLine": {
+                      "type": "string",
+                      "description": "截止日期",
+                      "default": "1900-01-01"
+                    },
+                    "FFlex": {
+                      "type": "string",
+                      "description": "核算维度"
+                    },
+                    "FFlexNumberFrom": {
+                      "type": "string",
+                      "description": "核算维度编码"
+                    },
+                    "FShowFullName": {
+                      "type": "boolean",
+                      "description": "显示科目全名",
+                      "default": false
+                    },
+                    "FUseFlexGroup": {
+                      "type": "boolean",
+                      "description": "使用核算维度组合查询",
+                      "default": false
+                    },
+                    "FFlexNumberTo": {
+                      "type": "string",
+                      "description": "至"
+                    },
+                    "FMultiAcctMerge": {
+                      "type": "boolean",
+                      "description": "多科目合并显示",
+                      "default": false
+                    },
+                    "FFlexGRPSerialized": {
+                      "type": "string",
+                      "description": "序列化后的核算维度组合"
+                    },
+                    "FFlexRadioGroup": {
+                      "type": "string",
+                      "description": "单选按钮组"
+                    },
+                    "FFlexContinuous": {
+                      "type": "string",
+                      "description": "连续核算维度范围查询"
+                    },
+                    "FFlexUncontinuous": {
+                      "type": "string",
+                      "description": "非连续核算维度范围查询"
+                    },
+                    "FFlexNumber": {
+                      "type": "string",
+                      "description": "核算维度编码"
+                    },
+                    "FShowAgingGrpPercent": {
+                      "type": "boolean",
+                      "description": "显示账龄分组的占比",
+                      "default": false
+                    },
+                    "FShowVoucher": {
+                      "type": "boolean",
+                      "description": "按凭证显示",
+                      "default": false
+                    },
+                    "FShowFlexTotal": {
+                      "type": "boolean",
+                      "description": "显示核算维度小计",
+                      "default": false
+                    },
+                    "FShowAcctTotal": {
+                      "type": "boolean",
+                      "description": "显示科目小计",
+                      "default": false
+                    },
+                    "FACCTBOOKID": {
+                      "type": "object",
+                      "required": [],
+                      "properties": {
+                        "FNUMBER": {
+                          "type": "string",
+                          "description": ""
+                        }
+                      }
+                    },
+                    "FMatchType": {
+                      "type": "string",
+                      "description": "匹配方式"
+                    },
+                    "FNegativeMatch": {
+                      "type": "boolean",
+                      "description": "负数发生额不优先匹配",
+                      "default": false
+                    },
+                    "FSameAmountMatch": {
+                      "type": "boolean",
+                      "description": "相同金额优先匹配",
+                      "default": false
+                    },
+                    "FEXCLUDEADJUSTVCH": {
+                      "type": "boolean",
+                      "description": "不包含调整期凭证",
+                      "default": false
+                    },
+                    "FUseAnyFlex": {
+                      "type": "boolean",
+                      "description": "显示包含维度组合中任一维度的科目",
+                      "default": false
+                    },
+                    "FMUTILACCTBOOKID": {
+                      "type": "array",
+                      "description": "账簿",
+                      "required": [],
+                      "default": []
+                    },
+                    "FAgingGroupEntity": {
+                      "type": "array",
+                      "required": [],
+                      "default": []
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "required": [
+            "formid",
+            "data"
+          ]
+        }
+      },
+      "enabled": true
+    },
+    {
+      "name": "hs_schedule_acctg_view",
+      "title": "定时核算-查看",
+      "description": "定时核算-查看",
+      "method": "POST",
+      "baseUrl": "${KINGDEE_DOMAIN:}",
+      "path": "/K3Cloud/Kingdee.BOS.WebApi.ServicesStub.DynamicFormService.View",
+      "requestBody": {
+        "description": "hs_schedule_acctg_view",
+        "required": true,
+        "contentType": "application/json",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "formid": {
+              "type": "string",
+              "description": "It must be a fixed value",
+              "const": "HS_ScheduleAcctg",
+              "default": "HS_ScheduleAcctg"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "CreateOrgId",
+                "Number",
+                "Id",
+                "IsSortBySeq"
+              ],
+              "properties": {
+                "CreateOrgId": {
+                  "type": "integer",
+                  "description": "创建者组织内码",
+                  "default": 0
+                },
+                "Number": {
+                  "type": "string",
+                  "description": "单据编码，字符串类型"
+                },
+                "Id": {
+                  "type": "string",
+                  "description": "表单内码"
+                },
+                "IsSortBySeq": {
+                  "type": "boolean",
+                  "description": "单据体是否按序号排序",
+                  "default": false
+                }
+              }
+            }
+          },
+          "required": [
+            "formid",
+            "data"
+          ]
+        }
+      },
+      "enabled": true
+    },
+    {
+      "name": "hs_stockchangesummaryrpt_get_sys_repor_data",
+      "title": "存货业务分类汇总表-查询报表数据",
+      "description": "存货业务分类汇总表-查询报表数据",
+      "method": "POST",
+      "baseUrl": "${KINGDEE_DOMAIN:}",
+      "path": "/K3Cloud/Kingdee.BOS.WebApi.ServicesStub.DynamicFormService.GetSysReportData",
+      "requestBody": {
+        "description": "hs_stockchangesummaryrpt_get_sys_repor_data",
+        "required": true,
+        "contentType": "application/json",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "formid": {
+              "type": "string",
+              "description": "It must be a fixed value",
+              "const": "HS_STOCKCHANGESUMMARYRPT",
+              "default": "HS_STOCKCHANGESUMMARYRPT"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "FieldKeys",
+                "Model"
+              ],
+              "properties": {
+                "FieldKeys": {
+                  "type": "string",
+                  "description": "需查询的字段key集合"
+                },
+                "SchemeId": {
+                  "type": "string",
+                  "description": "过滤方案内码"
+                },
+                "StartRow": {
+                  "type": "integer",
+                  "description": "开始行索引",
+                  "default": 0
+                },
+                "Limit": {
+                  "type": "integer",
+                  "description": "最大行数",
+                  "default": 2000
+                },
+                "IsVerifyBaseDataField": {
+                  "type": "boolean",
+                  "description": "是否验证所有的基础资料有效性",
+                  "default": true
+                },
+                "Model": {
+                  "type": "object",
+                  "required": [
+                    "FCurrency",
+                    "FDeadLine",
+                    "FACCTBOOKID",
+                    "FMatchType",
+                    "FMUTILACCTBOOKID"
+                  ],
+                  "description": "表单数据包",
+                  "default": {},
+                  "properties": {
+                    "FCurrency": {
+                      "type": "string",
+                      "description": "过滤方案内码"
+                    },
+                    "FBalance": {
+                      "type": "string",
+                      "description": "币别"
+                    },
+                    "FShowForbidenAcct": {
+                      "type": "boolean",
+                      "description": "显示禁用科目",
+                      "default": false
+                    },
+                    "FShowNopostedVch": {
+                      "type": "boolean",
+                      "description": "包括未过账凭证",
+                      "default": false
+                    },
+                    "FFlexGroup": {
+                      "type": "string",
+                      "description": "过滤方案内码"
+                    },
+                    "FDeadLine": {
+                      "type": "string",
+                      "description": "截止日期",
+                      "default": "1900-01-01"
+                    },
+                    "FFlex": {
+                      "type": "string",
+                      "description": "核算维度"
+                    },
+                    "FFlexNumberFrom": {
+                      "type": "string",
+                      "description": "核算维度编码"
+                    },
+                    "FShowFullName": {
+                      "type": "boolean",
+                      "description": "显示科目全名",
+                      "default": false
+                    },
+                    "FUseFlexGroup": {
+                      "type": "boolean",
+                      "description": "使用核算维度组合查询",
+                      "default": false
+                    },
+                    "FFlexNumberTo": {
+                      "type": "string",
+                      "description": "至"
+                    },
+                    "FMultiAcctMerge": {
+                      "type": "boolean",
+                      "description": "多科目合并显示",
+                      "default": false
+                    },
+                    "FFlexGRPSerialized": {
+                      "type": "string",
+                      "description": "序列化后的核算维度组合"
+                    },
+                    "FFlexRadioGroup": {
+                      "type": "string",
+                      "description": "单选按钮组"
+                    },
+                    "FFlexContinuous": {
+                      "type": "string",
+                      "description": "连续核算维度范围查询"
+                    },
+                    "FFlexUncontinuous": {
+                      "type": "string",
+                      "description": "非连续核算维度范围查询"
+                    },
+                    "FFlexNumber": {
+                      "type": "string",
+                      "description": "核算维度编码"
+                    },
+                    "FShowAgingGrpPercent": {
+                      "type": "boolean",
+                      "description": "显示账龄分组的占比",
+                      "default": false
+                    },
+                    "FShowVoucher": {
+                      "type": "boolean",
+                      "description": "按凭证显示",
+                      "default": false
+                    },
+                    "FShowFlexTotal": {
+                      "type": "boolean",
+                      "description": "显示核算维度小计",
+                      "default": false
+                    },
+                    "FShowAcctTotal": {
+                      "type": "boolean",
+                      "description": "显示科目小计",
+                      "default": false
+                    },
+                    "FACCTBOOKID": {
+                      "type": "object",
+                      "required": [],
+                      "properties": {
+                        "FNUMBER": {
+                          "type": "string",
+                          "description": ""
+                        }
+                      }
+                    },
+                    "FMatchType": {
+                      "type": "string",
+                      "description": "匹配方式"
+                    },
+                    "FNegativeMatch": {
+                      "type": "boolean",
+                      "description": "负数发生额不优先匹配",
+                      "default": false
+                    },
+                    "FSameAmountMatch": {
+                      "type": "boolean",
+                      "description": "相同金额优先匹配",
+                      "default": false
+                    },
+                    "FEXCLUDEADJUSTVCH": {
+                      "type": "boolean",
+                      "description": "不包含调整期凭证",
+                      "default": false
+                    },
+                    "FUseAnyFlex": {
+                      "type": "boolean",
+                      "description": "显示包含维度组合中任一维度的科目",
+                      "default": false
+                    },
+                    "FMUTILACCTBOOKID": {
+                      "type": "array",
+                      "description": "账簿",
+                      "required": [],
+                      "default": []
+                    },
+                    "FAgingGroupEntity": {
+                      "type": "array",
+                      "required": [],
+                      "default": []
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "required": [
+            "formid",
+            "data"
+          ]
+        }
+      },
+      "enabled": true
+    },
+    {
+      "name": "hs_suite_son_weight_view",
+      "title": "套件子项权重维护-查看",
+      "description": "套件子项权重维护-查看",
+      "method": "POST",
+      "baseUrl": "${KINGDEE_DOMAIN:}",
+      "path": "/K3Cloud/Kingdee.BOS.WebApi.ServicesStub.DynamicFormService.View",
+      "requestBody": {
+        "description": "hs_suite_son_weight_view",
+        "required": true,
+        "contentType": "application/json",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "formid": {
+              "type": "string",
+              "description": "It must be a fixed value",
+              "const": "HS_SuiteSonWeight",
+              "default": "HS_SuiteSonWeight"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "CreateOrgId",
+                "Number",
+                "Id",
+                "IsSortBySeq"
+              ],
+              "properties": {
+                "CreateOrgId": {
+                  "type": "integer",
+                  "description": "创建者组织内码",
+                  "default": 0
+                },
+                "Number": {
+                  "type": "string",
+                  "description": "单据编码，字符串类型"
+                },
+                "Id": {
+                  "type": "string",
+                  "description": "表单内码"
+                },
+                "IsSortBySeq": {
+                  "type": "boolean",
+                  "description": "单据体是否按序号排序",
+                  "default": false
+                }
+              }
+            }
+          },
+          "required": [
+            "formid",
+            "data"
+          ]
+        }
+      },
+      "enabled": true
+    },
+    {
+      "name": "hs_timely_in_out_sum_rpt_get_sys_repor_data",
+      "title": "即时收发汇总表-查询报表数据",
+      "description": "即时收发汇总表-查询报表数据",
+      "method": "POST",
+      "baseUrl": "${KINGDEE_DOMAIN:}",
+      "path": "/K3Cloud/Kingdee.BOS.WebApi.ServicesStub.DynamicFormService.GetSysReportData",
+      "requestBody": {
+        "description": "hs_timely_in_out_sum_rpt_get_sys_repor_data",
+        "required": true,
+        "contentType": "application/json",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "formid": {
+              "type": "string",
+              "description": "It must be a fixed value",
+              "const": "HS_TimelyInOutSumRpt",
+              "default": "HS_TimelyInOutSumRpt"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "FieldKeys",
+                "Model"
+              ],
+              "properties": {
+                "FieldKeys": {
+                  "type": "string",
+                  "description": "需查询的字段key集合"
+                },
+                "SchemeId": {
+                  "type": "string",
+                  "description": "过滤方案内码"
+                },
+                "StartRow": {
+                  "type": "integer",
+                  "description": "开始行索引",
+                  "default": 0
+                },
+                "Limit": {
+                  "type": "integer",
+                  "description": "最大行数",
+                  "default": 2000
+                },
+                "IsVerifyBaseDataField": {
+                  "type": "boolean",
+                  "description": "是否验证所有的基础资料有效性",
+                  "default": true
+                },
+                "Model": {
+                  "type": "object",
+                  "required": [
+                    "FCurrency",
+                    "FDeadLine",
+                    "FACCTBOOKID",
+                    "FMatchType",
+                    "FMUTILACCTBOOKID"
+                  ],
+                  "description": "表单数据包",
+                  "default": {},
+                  "properties": {
+                    "FCurrency": {
+                      "type": "string",
+                      "description": "过滤方案内码"
+                    },
+                    "FBalance": {
+                      "type": "string",
+                      "description": "币别"
+                    },
+                    "FShowForbidenAcct": {
+                      "type": "boolean",
+                      "description": "显示禁用科目",
+                      "default": false
+                    },
+                    "FShowNopostedVch": {
+                      "type": "boolean",
+                      "description": "包括未过账凭证",
+                      "default": false
+                    },
+                    "FFlexGroup": {
+                      "type": "string",
+                      "description": "过滤方案内码"
+                    },
+                    "FDeadLine": {
+                      "type": "string",
+                      "description": "截止日期",
+                      "default": "1900-01-01"
+                    },
+                    "FFlex": {
+                      "type": "string",
+                      "description": "核算维度"
+                    },
+                    "FFlexNumberFrom": {
+                      "type": "string",
+                      "description": "核算维度编码"
+                    },
+                    "FShowFullName": {
+                      "type": "boolean",
+                      "description": "显示科目全名",
+                      "default": false
+                    },
+                    "FUseFlexGroup": {
+                      "type": "boolean",
+                      "description": "使用核算维度组合查询",
+                      "default": false
+                    },
+                    "FFlexNumberTo": {
+                      "type": "string",
+                      "description": "至"
+                    },
+                    "FMultiAcctMerge": {
+                      "type": "boolean",
+                      "description": "多科目合并显示",
+                      "default": false
+                    },
+                    "FFlexGRPSerialized": {
+                      "type": "string",
+                      "description": "序列化后的核算维度组合"
+                    },
+                    "FFlexRadioGroup": {
+                      "type": "string",
+                      "description": "单选按钮组"
+                    },
+                    "FFlexContinuous": {
+                      "type": "string",
+                      "description": "连续核算维度范围查询"
+                    },
+                    "FFlexUncontinuous": {
+                      "type": "string",
+                      "description": "非连续核算维度范围查询"
+                    },
+                    "FFlexNumber": {
+                      "type": "string",
+                      "description": "核算维度编码"
+                    },
+                    "FShowAgingGrpPercent": {
+                      "type": "boolean",
+                      "description": "显示账龄分组的占比",
+                      "default": false
+                    },
+                    "FShowVoucher": {
+                      "type": "boolean",
+                      "description": "按凭证显示",
+                      "default": false
+                    },
+                    "FShowFlexTotal": {
+                      "type": "boolean",
+                      "description": "显示核算维度小计",
+                      "default": false
+                    },
+                    "FShowAcctTotal": {
+                      "type": "boolean",
+                      "description": "显示科目小计",
+                      "default": false
+                    },
+                    "FACCTBOOKID": {
+                      "type": "object",
+                      "required": [],
+                      "properties": {
+                        "FNUMBER": {
+                          "type": "string",
+                          "description": ""
+                        }
+                      }
+                    },
+                    "FMatchType": {
+                      "type": "string",
+                      "description": "匹配方式"
+                    },
+                    "FNegativeMatch": {
+                      "type": "boolean",
+                      "description": "负数发生额不优先匹配",
+                      "default": false
+                    },
+                    "FSameAmountMatch": {
+                      "type": "boolean",
+                      "description": "相同金额优先匹配",
+                      "default": false
+                    },
+                    "FEXCLUDEADJUSTVCH": {
+                      "type": "boolean",
+                      "description": "不包含调整期凭证",
+                      "default": false
+                    },
+                    "FUseAnyFlex": {
+                      "type": "boolean",
+                      "description": "显示包含维度组合中任一维度的科目",
+                      "default": false
+                    },
+                    "FMUTILACCTBOOKID": {
+                      "type": "array",
+                      "description": "账簿",
+                      "required": [],
+                      "default": []
+                    },
+                    "FAgingGroupEntity": {
+                      "type": "array",
+                      "required": [],
+                      "default": []
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "required": [
+            "formid",
+            "data"
+          ]
+        }
+      },
+      "enabled": true
+    }
+  ]
+}

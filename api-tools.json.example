@@ -1,0 +1,226 @@
+{
+  "version": "1.0",
+  "globals": {
+    "timeout": "${API_TIMEOUT:30000}",
+    "headers": {
+      "User-Agent": "${USER_AGENT:DefinesysMCP/1.0}"
+    }
+  },
+  "tools": [
+    {
+      "name": "get_user_by_id",
+      "title": "Get User By ID",
+      "description": "Retrieve user information by user ID from JSONPlaceholder API",
+      "method": "GET",
+      "baseUrl": "${JSONPLACEHOLDER_BASE_URL:https://jsonplaceholder.typicode.com}",
+      "path": "/users/{userId}",
+      "parameters": [
+        {
+          "name": "userId",
+          "in": "path",
+          "description": "The ID of the user to retrieve",
+          "required": true,
+          "type": "integer"
+        }
+      ],
+      "responseTransform": {
+        "dataPath": "",
+        "fieldMapping": {
+          "id": "id",
+          "userName": "username",
+          "userEmail": "email",
+          "userPhone": "phone"
+        }
+      },
+      "enabled": true
+    },
+    {
+      "name": "list_posts",
+      "title": "List Posts",
+      "description": "Get a list of posts, optionally filtered by user ID",
+      "method": "GET",
+      "baseUrl": "${JSONPLACEHOLDER_BASE_URL:https://jsonplaceholder.typicode.com}",
+      "path": "/posts",
+      "parameters": [
+        {
+          "name": "userId",
+          "in": "query",
+          "description": "Filter posts by user ID",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "name": "_limit",
+          "in": "query",
+          "description": "Limit the number of results",
+          "required": false,
+          "type": "integer",
+          "default": 10
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "name": "create_post",
+      "title": "Create Post",
+      "description": "Create a new post",
+      "method": "POST",
+      "baseUrl": "${JSONPLACEHOLDER_BASE_URL:https://jsonplaceholder.typicode.com}",
+      "path": "/posts",
+      "requestBody": {
+        "description": "Post data to create",
+        "required": true,
+        "contentType": "application/json",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string",
+              "description": "Post title"
+            },
+            "body": {
+              "type": "string",
+              "description": "Post content"
+            },
+            "userId": {
+              "type": "integer",
+              "description": "User ID of the post author"
+            }
+          },
+          "required": ["title", "body", "userId"]
+        }
+      },
+      "enabled": true
+    },
+    {
+      "name": "update_post",
+      "title": "Update Post",
+      "description": "Update an existing post",
+      "method": "PUT",
+      "baseUrl": "${JSONPLACEHOLDER_BASE_URL:https://jsonplaceholder.typicode.com}",
+      "path": "/posts/{postId}",
+      "parameters": [
+        {
+          "name": "postId",
+          "in": "path",
+          "description": "The ID of the post to update",
+          "required": true,
+          "type": "integer"
+        }
+      ],
+      "requestBody": {
+        "description": "Updated post data",
+        "required": true,
+        "contentType": "application/json",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string",
+              "description": "Updated post title"
+            },
+            "body": {
+              "type": "string",
+              "description": "Updated post content"
+            },
+            "userId": {
+              "type": "integer",
+              "description": "User ID of the post author"
+            }
+          },
+          "required": ["title", "body", "userId"]
+        }
+      },
+      "enabled": true
+    },
+    {
+      "name": "delete_post",
+      "title": "Delete Post",
+      "description": "Delete a post by ID",
+      "method": "DELETE",
+      "baseUrl": "${JSONPLACEHOLDER_BASE_URL:https://jsonplaceholder.typicode.com}",
+      "path": "/posts/{postId}",
+      "parameters": [
+        {
+          "name": "postId",
+          "in": "path",
+          "description": "The ID of the post to delete",
+          "required": true,
+          "type": "integer"
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "name": "search_github_repos",
+      "title": "Search GitHub Repositories",
+      "description": "Search for GitHub repositories by keyword",
+      "method": "GET",
+      "baseUrl": "https://api.github.com",
+      "path": "/search/repositories",
+      "headers": {
+        "Authorization": "Bearer ${GITHUB_TOKEN:}",
+        "Accept": "application/vnd.github.v3+json"
+      },
+      "parameters": [
+        {
+          "name": "q",
+          "in": "query",
+          "description": "Search keyword",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "description": "Sort field",
+          "required": false,
+          "type": "string",
+          "enum": ["stars", "forks", "updated"],
+          "default": "stars"
+        },
+        {
+          "name": "order",
+          "in": "query",
+          "description": "Sort order",
+          "required": false,
+          "type": "string",
+          "enum": ["asc", "desc"],
+          "default": "desc"
+        },
+        {
+          "name": "per_page",
+          "in": "query",
+          "description": "Results per page",
+          "required": false,
+          "type": "integer",
+          "default": 10
+        }
+      ],
+      "responseTransform": {
+        "dataPath": "items"
+      },
+      "enabled": true
+    },
+    {
+      "name": "api_with_preprocessor_example",
+      "title": "API with Preprocessor Example",
+      "description": "Demonstrates using a preprocessor to add timestamp and custom headers to requests",
+      "method": "GET",
+      "baseUrl": "${JSONPLACEHOLDER_BASE_URL:https://jsonplaceholder.typicode.com}",
+      "path": "/posts",
+      "preprocessor": "add_timestamp",
+      "parameters": [
+        {
+          "name": "_limit",
+          "in": "query",
+          "description": "Limit the number of results",
+          "required": false,
+          "type": "integer",
+          "default": 5
+        }
+      ],
+      "enabled": false
+    }
+  ]
+}

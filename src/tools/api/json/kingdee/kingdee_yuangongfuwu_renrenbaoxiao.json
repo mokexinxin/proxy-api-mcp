@@ -1,0 +1,858 @@
+{
+  "version": "1.1.5",
+  "globals": {
+    "timeout": 30000,
+    "headers": {
+      "User-Agent": "DefinesysMCP/1.0"
+    }
+  },
+  "tools": [
+    {
+      "name": "er_expense_request_view",
+      "title": "费用申请单-查看",
+      "description": "费用申请单-查看",
+      "method": "POST",
+      "baseUrl": "${KINGDEE_DOMAIN:}",
+      "path": "/K3Cloud/Kingdee.BOS.WebApi.ServicesStub.DynamicFormService.View",
+      "requestBody": {
+        "description": "er_expense_request_view",
+        "required": true,
+        "contentType": "application/json",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "formid": {
+              "type": "string",
+              "description": "It must be a fixed value",
+              "const": "ER_ExpenseRequest",
+              "default": "ER_ExpenseRequest"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "CreateOrgId",
+                "Number",
+                "Id",
+                "IsSortBySeq"
+              ],
+              "properties": {
+                "CreateOrgId": {
+                  "type": "integer",
+                  "description": "创建者组织内码"
+                },
+                "Number": {
+                  "type": "string",
+                  "description": "单据编码，字符串类型"
+                },
+                "Id": {
+                  "type": "string",
+                  "description": "表单内码"
+                },
+                "IsSortBySeq": {
+                  "type": "boolean",
+                  "description": "单据体是否按序号排序"
+                }
+              }
+            }
+          },
+          "required": [
+            "formid",
+            "data"
+          ]
+        }
+      },
+      "enabled": true
+    },
+    {
+      "name": "er_expense_request_execute_bill_query",
+      "title": "费用申请单-单据查询",
+      "description": "费用申请单-单据查询",
+      "method": "POST",
+      "baseUrl": "${KINGDEE_DOMAIN:}",
+      "path": "/K3Cloud/Kingdee.BOS.WebApi.ServicesStub.DynamicFormService.ExecuteBillQuery",
+      "requestBody": {
+        "description": "er_expense_request_execute_bill_query",
+        "required": true,
+        "contentType": "application/json",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "FormId",
+                "FieldKeys"
+              ],
+              "properties": {
+                "FormId": {
+                  "type": "string",
+                  "description": "It must be a fixed value",
+                  "const": "ER_ExpenseRequest",
+                  "default": "ER_ExpenseRequest"
+                },
+                "FieldKeys": {
+                  "type": "string",
+                  "description": "需查询的字段key集合"
+                },
+                "FilterString": {
+                  "type": "string",
+                  "description": "过滤条件"
+                },
+                "OrderString": {
+                  "type": "string",
+                  "description": "排序字段"
+                },
+                "TopRowCount": {
+                  "type": "boolean",
+                  "description": "返回总行数"
+                },
+                "StartRow": {
+                  "type": "integer",
+                  "description": "开始行索引"
+                },
+                "Limit": {
+                  "type": "integer",
+                  "description": "最大行数"
+                },
+                "SubSystemId": {
+                  "type": "string",
+                  "description": "表单所在的子系统内码"
+                }
+              }
+            }
+          },
+          "required": [
+            "data"
+          ]
+        }
+      },
+      "enabled": true
+    },
+    {
+      "name": "er_expense_request_travel_view",
+      "title": "出差申请单-查看",
+      "description": "出差申请单-查看",
+      "method": "POST",
+      "baseUrl": "${KINGDEE_DOMAIN:}",
+      "path": "/K3Cloud/Kingdee.BOS.WebApi.ServicesStub.DynamicFormService.View",
+      "requestBody": {
+        "description": "er_expense_request_travel_view",
+        "required": true,
+        "contentType": "application/json",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "formid": {
+              "type": "string",
+              "description": "It must be a fixed value",
+              "const": "ER_ExpenseRequest_Travel",
+              "default": "ER_ExpenseRequest_Travel"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "CreateOrgId",
+                "Number",
+                "Id",
+                "IsSortBySeq"
+              ],
+              "properties": {
+                "CreateOrgId": {
+                  "type": "integer",
+                  "description": "创建者组织内码"
+                },
+                "Number": {
+                  "type": "string",
+                  "description": "单据编码，字符串类型"
+                },
+                "Id": {
+                  "type": "string",
+                  "description": "表单内码"
+                },
+                "IsSortBySeq": {
+                  "type": "boolean",
+                  "description": "单据体是否按序号排序"
+                }
+              }
+            }
+          },
+          "required": [
+            "formid",
+            "data"
+          ]
+        }
+      },
+      "enabled": true
+    },
+    {
+      "name": "er_expense_request_travel_execute_bill_query",
+      "title": "出差申请单-单据查询",
+      "description": "出差申请单-单据查询",
+      "method": "POST",
+      "baseUrl": "${KINGDEE_DOMAIN:}",
+      "path": "/K3Cloud/Kingdee.BOS.WebApi.ServicesStub.DynamicFormService.ExecuteBillQuery",
+      "requestBody": {
+        "description": "er_expense_request_travel_execute_bill_query",
+        "required": true,
+        "contentType": "application/json",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "FormId",
+                "FieldKeys"
+              ],
+              "properties": {
+                "FormId": {
+                  "type": "string",
+                  "description": "It must be a fixed value",
+                  "const": "ER_ExpenseRequest",
+                  "default": "ER_ExpenseRequest"
+                },
+                "FieldKeys": {
+                  "type": "string",
+                  "description": "需查询的字段key集合"
+                },
+                "FilterString": {
+                  "type": "string",
+                  "description": "过滤条件"
+                },
+                "OrderString": {
+                  "type": "string",
+                  "description": "排序字段"
+                },
+                "TopRowCount": {
+                  "type": "boolean",
+                  "description": "返回总行数"
+                },
+                "StartRow": {
+                  "type": "integer",
+                  "description": "开始行索引"
+                },
+                "Limit": {
+                  "type": "integer",
+                  "description": "最大行数"
+                },
+                "SubSystemId": {
+                  "type": "string",
+                  "description": "表单所在的子系统内码"
+                }
+              }
+            }
+          },
+          "required": [
+            "data"
+          ]
+        }
+      },
+      "enabled": true
+    },
+    {
+      "name": "er_expense_transfer_view",
+      "title": "费用移转单-查看",
+      "description": "费用移转单-查看",
+      "method": "POST",
+      "baseUrl": "${KINGDEE_DOMAIN:}",
+      "path": "/K3Cloud/Kingdee.BOS.WebApi.ServicesStub.DynamicFormService.View",
+      "requestBody": {
+        "description": "er_expense_transfer_view",
+        "required": true,
+        "contentType": "application/json",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "formid": {
+              "type": "string",
+              "description": "It must be a fixed value",
+              "const": "ER_ExpenseTransfer",
+              "default": "ER_ExpenseTransfer"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "CreateOrgId",
+                "Number",
+                "Id",
+                "IsSortBySeq"
+              ],
+              "properties": {
+                "CreateOrgId": {
+                  "type": "integer",
+                  "description": "创建者组织内码"
+                },
+                "Number": {
+                  "type": "string",
+                  "description": "单据编码，字符串类型"
+                },
+                "Id": {
+                  "type": "string",
+                  "description": "表单内码"
+                },
+                "IsSortBySeq": {
+                  "type": "boolean",
+                  "description": "单据体是否按序号排序"
+                }
+              }
+            }
+          },
+          "required": [
+            "formid",
+            "data"
+          ]
+        }
+      },
+      "enabled": true
+    },
+    {
+      "name": "er_expense_transfer_execute_bill_query",
+      "title": "费用移转单-单据查询",
+      "description": "费用移转单-单据查询",
+      "method": "POST",
+      "baseUrl": "${KINGDEE_DOMAIN:}",
+      "path": "/K3Cloud/Kingdee.BOS.WebApi.ServicesStub.DynamicFormService.ExecuteBillQuery",
+      "requestBody": {
+        "description": "er_expense_transfer_execute_bill_query",
+        "required": true,
+        "contentType": "application/json",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "FormId",
+                "FieldKeys"
+              ],
+              "properties": {
+                "FormId": {
+                  "type": "string",
+                  "description": "It must be a fixed value",
+                  "const": "ER_ExpenseTransfer",
+                  "default": "ER_ExpenseTransfer"
+                },
+                "FieldKeys": {
+                  "type": "string",
+                  "description": "需查询的字段key集合"
+                },
+                "FilterString": {
+                  "type": "string",
+                  "description": "过滤条件"
+                },
+                "OrderString": {
+                  "type": "string",
+                  "description": "排序字段"
+                },
+                "TopRowCount": {
+                  "type": "boolean",
+                  "description": "返回总行数"
+                },
+                "StartRow": {
+                  "type": "integer",
+                  "description": "开始行索引"
+                },
+                "Limit": {
+                  "type": "integer",
+                  "description": "最大行数"
+                },
+                "SubSystemId": {
+                  "type": "string",
+                  "description": "表单所在的子系统内码"
+                }
+              }
+            }
+          },
+          "required": [
+            "data"
+          ]
+        }
+      },
+      "enabled": true
+    },
+    {
+      "name": "er_exp_reimbursement_view",
+      "title": "费用报销单-查看",
+      "description": "费用报销单-查看",
+      "method": "POST",
+      "baseUrl": "${KINGDEE_DOMAIN:}",
+      "path": "/K3Cloud/Kingdee.BOS.WebApi.ServicesStub.DynamicFormService.View",
+      "requestBody": {
+        "description": "er_exp_reimbursement_view",
+        "required": true,
+        "contentType": "application/json",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "formid": {
+              "type": "string",
+              "description": "It must be a fixed value",
+              "const": "ER_ExpReimbursement",
+              "default": "ER_ExpReimbursement"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "CreateOrgId",
+                "Number",
+                "Id",
+                "IsSortBySeq"
+              ],
+              "properties": {
+                "CreateOrgId": {
+                  "type": "integer",
+                  "description": "创建者组织内码"
+                },
+                "Number": {
+                  "type": "string",
+                  "description": "单据编码，字符串类型"
+                },
+                "Id": {
+                  "type": "string",
+                  "description": "表单内码"
+                },
+                "IsSortBySeq": {
+                  "type": "boolean",
+                  "description": "单据体是否按序号排序"
+                }
+              }
+            }
+          },
+          "required": [
+            "formid",
+            "data"
+          ]
+        }
+      },
+      "enabled": true
+    },
+    {
+      "name": "er_exp_reimbursement_execute_bill_query",
+      "title": "费用报销单-单据查询",
+      "description": "费用报销单-单据查询",
+      "method": "POST",
+      "baseUrl": "${KINGDEE_DOMAIN:}",
+      "path": "/K3Cloud/Kingdee.BOS.WebApi.ServicesStub.DynamicFormService.ExecuteBillQuery",
+      "requestBody": {
+        "description": "er_exp_reimbursement_execute_bill_query",
+        "required": true,
+        "contentType": "application/json",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "FormId",
+                "FieldKeys"
+              ],
+              "properties": {
+                "FormId": {
+                  "type": "string",
+                  "description": "It must be a fixed value",
+                  "const": "ER_ExpReimbursement",
+                  "default": "ER_ExpReimbursement"
+                },
+                "FieldKeys": {
+                  "type": "string",
+                  "description": "需查询的字段key集合"
+                },
+                "FilterString": {
+                  "type": "string",
+                  "description": "过滤条件"
+                },
+                "OrderString": {
+                  "type": "string",
+                  "description": "排序字段"
+                },
+                "TopRowCount": {
+                  "type": "boolean",
+                  "description": "返回总行数"
+                },
+                "StartRow": {
+                  "type": "integer",
+                  "description": "开始行索引"
+                },
+                "Limit": {
+                  "type": "integer",
+                  "description": "最大行数"
+                },
+                "SubSystemId": {
+                  "type": "string",
+                  "description": "表单所在的子系统内码"
+                }
+              }
+            }
+          },
+          "required": [
+            "data"
+          ]
+        }
+      },
+      "enabled": true
+    },
+    {
+      "name": "er_exp_reimbursement_travel_view",
+      "title": "差旅费报销单-查看",
+      "description": "差旅费报销单-查看",
+      "method": "POST",
+      "baseUrl": "${KINGDEE_DOMAIN:}",
+      "path": "/K3Cloud/Kingdee.BOS.WebApi.ServicesStub.DynamicFormService.View",
+      "requestBody": {
+        "description": "er_exp_reimbursement_travel_view",
+        "required": true,
+        "contentType": "application/json",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "formid": {
+              "type": "string",
+              "description": "It must be a fixed value",
+              "const": "ER_ExpReimbursement_Travel",
+              "default": "ER_ExpReimbursement_Travel"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "CreateOrgId",
+                "Number",
+                "Id",
+                "IsSortBySeq"
+              ],
+              "properties": {
+                "CreateOrgId": {
+                  "type": "integer",
+                  "description": "创建者组织内码"
+                },
+                "Number": {
+                  "type": "string",
+                  "description": "单据编码，字符串类型"
+                },
+                "Id": {
+                  "type": "string",
+                  "description": "表单内码"
+                },
+                "IsSortBySeq": {
+                  "type": "boolean",
+                  "description": "单据体是否按序号排序"
+                }
+              }
+            }
+          },
+          "required": [
+            "formid",
+            "data"
+          ]
+        }
+      },
+      "enabled": true
+    },
+    {
+      "name": "er_exp_reimbursement_travel_execute_bill_query",
+      "title": "差旅费报销单-单据查询",
+      "description": "差旅费报销单-单据查询",
+      "method": "POST",
+      "baseUrl": "${KINGDEE_DOMAIN:}",
+      "path": "/K3Cloud/Kingdee.BOS.WebApi.ServicesStub.DynamicFormService.ExecuteBillQuery",
+      "requestBody": {
+        "description": "er_exp_reimbursement_travel_execute_bill_query",
+        "required": true,
+        "contentType": "application/json",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "FormId",
+                "FieldKeys"
+              ],
+              "properties": {
+                "FormId": {
+                  "type": "string",
+                  "description": "It must be a fixed value",
+                  "const": "ER_ExpReimbursement_Travel",
+                  "default": "ER_ExpReimbursement_Travel"
+                },
+                "FieldKeys": {
+                  "type": "string",
+                  "description": "需查询的字段key集合"
+                },
+                "FilterString": {
+                  "type": "string",
+                  "description": "过滤条件"
+                },
+                "OrderString": {
+                  "type": "string",
+                  "description": "排序字段"
+                },
+                "TopRowCount": {
+                  "type": "boolean",
+                  "description": "返回总行数"
+                },
+                "StartRow": {
+                  "type": "integer",
+                  "description": "开始行索引"
+                },
+                "Limit": {
+                  "type": "integer",
+                  "description": "最大行数"
+                },
+                "SubSystemId": {
+                  "type": "string",
+                  "description": "表单所在的子系统内码"
+                }
+              }
+            }
+          },
+          "required": [
+            "data"
+          ]
+        }
+      },
+      "enabled": true
+    },
+    {
+      "name": "er_his_borrow_view",
+      "title": "历史借款余额-查看",
+      "description": "历史借款余额-查看",
+      "method": "POST",
+      "baseUrl": "${KINGDEE_DOMAIN:}",
+      "path": "/K3Cloud/Kingdee.BOS.WebApi.ServicesStub.DynamicFormService.View",
+      "requestBody": {
+        "description": "er_his_borrow_view",
+        "required": true,
+        "contentType": "application/json",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "formid": {
+              "type": "string",
+              "description": "It must be a fixed value",
+              "const": "ER_HisBorrow",
+              "default": "ER_HisBorrow"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "CreateOrgId",
+                "Number",
+                "Id",
+                "IsSortBySeq"
+              ],
+              "properties": {
+                "CreateOrgId": {
+                  "type": "integer",
+                  "description": "创建者组织内码"
+                },
+                "Number": {
+                  "type": "string",
+                  "description": "单据编码，字符串类型"
+                },
+                "Id": {
+                  "type": "string",
+                  "description": "表单内码"
+                },
+                "IsSortBySeq": {
+                  "type": "boolean",
+                  "description": "单据体是否按序号排序"
+                }
+              }
+            }
+          },
+          "required": [
+            "formid",
+            "data"
+          ]
+        }
+      },
+      "enabled": true
+    },
+    {
+      "name": "er_his_borrow_execute_bill_query",
+      "title": "历史借款余额-单据查询",
+      "description": "历史借款余额-单据查询",
+      "method": "POST",
+      "baseUrl": "${KINGDEE_DOMAIN:}",
+      "path": "/K3Cloud/Kingdee.BOS.WebApi.ServicesStub.DynamicFormService.ExecuteBillQuery",
+      "requestBody": {
+        "description": "er_his_borrow_execute_bill_query",
+        "required": true,
+        "contentType": "application/json",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "FormId",
+                "FieldKeys"
+              ],
+              "properties": {
+                "FormId": {
+                  "type": "string",
+                  "description": "It must be a fixed value",
+                  "const": "ER_HisBorrow",
+                  "default": "ER_HisBorrow"
+                },
+                "FieldKeys": {
+                  "type": "string",
+                  "description": "需查询的字段key集合"
+                },
+                "FilterString": {
+                  "type": "string",
+                  "description": "过滤条件"
+                },
+                "OrderString": {
+                  "type": "string",
+                  "description": "排序字段"
+                },
+                "TopRowCount": {
+                  "type": "boolean",
+                  "description": "返回总行数"
+                },
+                "StartRow": {
+                  "type": "integer",
+                  "description": "开始行索引"
+                },
+                "Limit": {
+                  "type": "integer",
+                  "description": "最大行数"
+                },
+                "SubSystemId": {
+                  "type": "string",
+                  "description": "表单所在的子系统内码"
+                }
+              }
+            }
+          },
+          "required": [
+            "data"
+          ]
+        }
+      },
+      "enabled": true
+    },
+    {
+      "name": "er_loan_transfer_view",
+      "title": "借款转移单-查看",
+      "description": "借款转移单-查看",
+      "method": "POST",
+      "baseUrl": "${KINGDEE_DOMAIN:}",
+      "path": "/K3Cloud/Kingdee.BOS.WebApi.ServicesStub.DynamicFormService.View",
+      "requestBody": {
+        "description": "er_loan_transfer_view",
+        "required": true,
+        "contentType": "application/json",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "formid": {
+              "type": "string",
+              "description": "It must be a fixed value",
+              "const": "ER_LoanTransfer",
+              "default": "ER_LoanTransfer"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "CreateOrgId",
+                "Number",
+                "Id",
+                "IsSortBySeq"
+              ],
+              "properties": {
+                "CreateOrgId": {
+                  "type": "integer",
+                  "description": "创建者组织内码"
+                },
+                "Number": {
+                  "type": "string",
+                  "description": "单据编码，字符串类型"
+                },
+                "Id": {
+                  "type": "string",
+                  "description": "表单内码"
+                },
+                "IsSortBySeq": {
+                  "type": "boolean",
+                  "description": "单据体是否按序号排序"
+                }
+              }
+            }
+          },
+          "required": [
+            "formid",
+            "data"
+          ]
+        }
+      },
+      "enabled": true
+    },
+    {
+      "name": "er_loan_transfer_execute_bill_query",
+      "title": "借款转移单-单据查询",
+      "description": "借款转移单-单据查询",
+      "method": "POST",
+      "baseUrl": "${KINGDEE_DOMAIN:}",
+      "path": "/K3Cloud/Kingdee.BOS.WebApi.ServicesStub.DynamicFormService.ExecuteBillQuery",
+      "requestBody": {
+        "description": "er_loan_transfer_execute_bill_query",
+        "required": true,
+        "contentType": "application/json",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "FormId",
+                "FieldKeys"
+              ],
+              "properties": {
+                "FormId": {
+                  "type": "string",
+                  "description": "It must be a fixed value",
+                  "const": "ER_LoanTransfer",
+                  "default": "ER_LoanTransfer"
+                },
+                "FieldKeys": {
+                  "type": "string",
+                  "description": "需查询的字段key集合"
+                },
+                "FilterString": {
+                  "type": "string",
+                  "description": "过滤条件"
+                },
+                "OrderString": {
+                  "type": "string",
+                  "description": "排序字段"
+                },
+                "TopRowCount": {
+                  "type": "boolean",
+                  "description": "返回总行数"
+                },
+                "StartRow": {
+                  "type": "integer",
+                  "description": "开始行索引"
+                },
+                "Limit": {
+                  "type": "integer",
+                  "description": "最大行数"
+                },
+                "SubSystemId": {
+                  "type": "string",
+                  "description": "表单所在的子系统内码"
+                }
+              }
+            }
+          },
+          "required": [
+            "data"
+          ]
+        }
+      },
+      "enabled": true
+    }
+  ]
+}
