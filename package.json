@@ -3,10 +3,10 @@
   "version": "1.0.0",
   "description": "A flexible MCP (Model Context Protocol) framework for quickly converting APIs to MCP tools",
   "type": "module",
-  "main": "dist/index.js",
-  "types": "dist/index.d.ts",
+  "main": "dist/src/index.js",
+  "types": "dist/src/index.d.ts",
   "bin": {
-    "definesys-mcp": "dist/server.js"
+    "definesys-mcp": "dist/src/server.js"
   },
   "scripts": {
     "build": "npm run clean && tsc && npm run copy:json",
@@ -24,10 +24,29 @@
     "llm",
     "ai",
     "tools",
-    "framework"
+    "framework",
+    "api",
+    "proxy",
+    "claude",
+    "openai"
   ],
   "author": "HarryMa",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mokexinxin/proxy-api-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/mokexinxin/proxy-api-mcp/issues"
+  },
+  "homepage": "https://github.com/mokexinxin/proxy-api-mcp#readme",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    ".env.example",
+    "api-tools.json.example"
+  ],
   "engines": {
     "node": ">=18.0.0"
   },

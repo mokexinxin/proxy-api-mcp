@@ -19,12 +19,12 @@ export interface ToolContext {
  */
 export interface ToolResult {
   /** 文本内容数组,用于 LLM 展示 */
-  content: Array<{
+  content: {
     type: 'text' | 'image' | 'resource';
     text?: string;
     data?: string;
     mimeType?: string;
-  }>;
+  }[];
   /** 结构化数据对象(可选),符合 outputSchema */
   structuredContent?: Record<string, unknown>;
   /** 是否为错误结果 */

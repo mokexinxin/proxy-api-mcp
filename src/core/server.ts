@@ -7,7 +7,7 @@ import { CallToolRequestSchema, ListToolsRequestSchema } from '@modelcontextprot
 import { ToolRegistry } from './registry.js';
 import { ToolRouter } from './router.js';
 import { SessionManager } from './session.js';
-import { ServerConfig, ToolConfig, ToolContext } from '../tools/types.js';
+import { type ServerConfig, type ToolConfig, type ToolContext } from '../tools/types.js';
 import { logger } from '../utils/logger.js';
 import { toMcpError } from '../utils/errors.js';
 
@@ -100,7 +100,7 @@ export class McpServer {
    */
   private setupHandlers(): void {
     // 处理工具列表请求
-    this.server.setRequestHandler(ListToolsRequestSchema, async () => {
+    this.server.setRequestHandler(ListToolsRequestSchema, () => {
       logger.debug('Handling tools/list request');
       return {
         tools: this.registry.toMcpTools(),

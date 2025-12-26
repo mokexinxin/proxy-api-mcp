@@ -23,7 +23,7 @@ export class ApiToolLoader {
 
       // 读取文件内容
       const content = await fs.readFile(filePath, 'utf-8');
-      // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
+       
       let configFile: ApiToolsConfigFile = JSON.parse(content);
 
       // 验证并替换环境变量
@@ -107,7 +107,7 @@ export class ApiToolLoader {
       try {
         const tools = await this.loadFromFile(filePath);
         allTools.push(...tools);
-      } catch (error) {
+      } catch {
         logger.error(`Skipping file ${filePath} due to error`);
       }
     }
@@ -147,7 +147,7 @@ export class ApiToolLoader {
    */
   static loadFromJson(jsonString: string): ToolConfig[] {
     try {
-      // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
+       
       let configFile: ApiToolsConfigFile = JSON.parse(jsonString);
       this.validateConfigFile(configFile);
 

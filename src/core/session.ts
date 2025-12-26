@@ -2,7 +2,7 @@
  * 会话管理器
  */
 
-import { Session, SessionStatus } from '../tools/types.js';
+import { type Session, SessionStatus } from '../tools/types.js';
 import { SessionNotFoundError, SessionTimeoutError } from '../utils/errors.js';
 import { logger } from '../utils/logger.js';
 
@@ -10,7 +10,7 @@ import { logger } from '../utils/logger.js';
  * 会话管理器类
  */
 export class SessionManager {
-  private sessions: Map<string, Session> = new Map();
+  private sessions = new Map<string, Session>();
   private cleanupInterval: NodeJS.Timeout | null = null;
   private sessionTimeout: number;
 

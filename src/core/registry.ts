@@ -2,7 +2,7 @@
  * 工具注册器
  */
 
-import { ToolConfig } from '../tools/types.js';
+import { type ToolConfig } from '../tools/types.js';
 import { ToolRegistrationError } from '../utils/errors.js';
 import { SchemaValidator } from '../tools/validator.js';
 import { logger } from '../utils/logger.js';
@@ -11,7 +11,7 @@ import { logger } from '../utils/logger.js';
  * 工具注册器类
  */
 export class ToolRegistry {
-  private tools: Map<string, ToolConfig> = new Map();
+  private tools = new Map<string, ToolConfig>();
 
   /**
    * 注册单个工具
@@ -155,11 +155,11 @@ export class ToolRegistry {
   /**
    * 转换为 MCP 工具列表格式
    */
-  toMcpTools(): Array<{
+  toMcpTools(): {
     name: string;
     description: string;
     inputSchema: Record<string, unknown>;
-  }> {
+  }[] {
     return this.getAll().map(tool => ({
       name: tool.name,
       description: tool.description,

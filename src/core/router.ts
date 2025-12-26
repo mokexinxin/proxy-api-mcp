@@ -2,8 +2,8 @@
  * 工具路由器
  */
 
-import { ToolRegistry } from './registry.js';
-import { ToolContext, ToolResult, Middleware } from '../tools/types.js';
+import { type ToolRegistry } from './registry.js';
+import { type ToolContext, type ToolResult, type Middleware } from '../tools/types.js';
 import { SchemaValidator } from '../tools/validator.js';
 import {
   ToolNotFoundError,
@@ -138,11 +138,11 @@ export class ToolRouter {
    * 批量调用工具(并行)
    */
   async callToolsBatch(
-    calls: Array<{
+    calls: {
       toolName: string;
       args: Record<string, unknown>;
       context: ToolContext;
-    }>
+    }[]
   ): Promise<ToolResult[]> {
     return Promise.all(
       calls.map(({ toolName, args, context }) =>

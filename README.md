@@ -21,6 +21,23 @@
 
 ## 安装
 
+### 使用 npx 直接运行 (推荐)
+
+无需安装,直接通过 npx 运行:
+
+```bash
+npx definesys-mcp
+```
+
+### 全局安装
+
+```bash
+npm install -g definesys-mcp
+definesys-mcp
+```
+
+### 本地项目安装
+
 ```bash
 npm install definesys-mcp
 ```

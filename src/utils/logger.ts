@@ -119,8 +119,8 @@ export class Logger {
     // 在 stdio 模式下,输出到文件而不是控制台
     if (this.useStdioMode && this.logFilePath) {
       try {
-        fs.appendFileSync(this.logFilePath, formatted + '\n');
-      } catch (error) {
+        fs.appendFileSync(this.logFilePath, `${formatted}\n`);
+      } catch {
         // 忽略日志写入错误
       }
     } else {
@@ -128,6 +128,7 @@ export class Logger {
       if (entry.level === 'error') {
         console.error(formatted);
       } else {
+        // eslint-disable-next-line no-console
         console.log(formatted);
       }
     }

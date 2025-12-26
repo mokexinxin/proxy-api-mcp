@@ -114,7 +114,7 @@ async function main() {
       break;
 
     case 'http':
-      await startHttpServer(server, { port: config.port });
+      startHttpServer(server, { port: config.port });
       break;
 
     default:

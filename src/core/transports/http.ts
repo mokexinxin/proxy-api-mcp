@@ -2,10 +2,10 @@
  * Streamable HTTP 传输层
  */
 
-import express, { Request, Response } from 'express';
+import express, { type Request, type Response } from 'express';
 import { randomUUID } from 'node:crypto';
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
-import { McpServer } from '../server.js';
+import { type McpServer } from '../server.js';
 import { logger } from '../../utils/logger.js';
 
 /**
@@ -19,10 +19,10 @@ export interface HttpServerConfig {
 /**
  * 启动 Streamable HTTP 传输模式的 MCP 服务
  */
-export async function startHttpServer(
+export function startHttpServer(
   mcpServer: McpServer,
   config: HttpServerConfig
-): Promise<void> {
+): void {
   const { port, path = '/mcp' } = config;
 
   logger.info('Starting MCP Server with Streamable HTTP transport', {
@@ -46,7 +46,7 @@ export async function startHttpServer(
         // 复用现有会话
         transport = transports[sessionId];
         logger.debug(`Reusing session: ${sessionId}`);
-      } else if (!sessionId && req.body.method === 'initialize') {
+      } else if (!sessionId && (req.body as {method?: string}).method === 'initialize') {
         // 创建新会话
         transport = new StreamableHTTPServerTransport({
           sessionIdGenerator: () => randomUUID(),
@@ -195,6 +195,10 @@ export async function startHttpServer(
     process.exit(0);
   };
 
-  process.on('SIGINT', shutdown);
-  process.on('SIGTERM', shutdown);
+  process.on('SIGINT', () => {
+    void shutdown();
+  });
+  process.on('SIGTERM', () => {
+    void shutdown();
+  });
 }

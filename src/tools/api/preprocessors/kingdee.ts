@@ -37,7 +37,7 @@ export class KingdeeAsyncFetchTokenPreprocessor implements RequestPreprocessor {
             // kingdee_request
             const body = requestData.body as {
                 kingdee_path: string
-                kingdee_query: Record<string, any>,
+                kingdee_query: Record<string, unknown>,
                 kingdee_method: HttpMethod,
                 // token: string
             }
@@ -52,7 +52,7 @@ export class KingdeeAsyncFetchTokenPreprocessor implements RequestPreprocessor {
             }
             if (body.kingdee_query) {
                 const queryParams = Object.keys(body.kingdee_query)
-                    .map(key => `${key}=${body.kingdee_query[key]}`)
+                    .map(key => `${key}=${String(body.kingdee_query[key])}`)
                     .join("&");
 
                 const linkCode = kingdeeUrl.includes("?") ? "&" : "?";
@@ -92,13 +92,13 @@ x-api-timestamp:${timestamp}
             } else {
                 requestBody = body
             }
-            let bodyToken: Record<string, any> = {}
+            let bodyToken: Record<string, unknown> = {}
             if (typeof token === 'string') {
                 bodyToken = JSON.parse(token)
             } else {
                 bodyToken = token as unknown as Record<string, unknown>
             }
-            const cookie = `ASP.NET_SessionId=${bodyToken.SessionId};kdservice-sessionid=${bodyToken.KDSVCSessionId}`
+            const cookie = `ASP.NET_SessionId=${String(bodyToken.SessionId)};kdservice-sessionid=${String(bodyToken.KDSVCSessionId)}`
 
             const apiExec = new ApiExecutor({
                 name: this.name,
